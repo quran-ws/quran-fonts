@@ -1,0 +1,218 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "quranws-word-font-index 1.0",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "format_version",
+  "author",
+  "url",
+  "identifier",
+  "mushaf",
+  "title",
+  "family",
+  "file",
+  "text_source",
+  "fields",
+  "pages"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "format": {
+   "const": "quranws-word-font-index"
+  },
+  "format_version": {
+   "const": "1.0"
+  },
+  "author": {
+   "const": "Quran.ws"
+  },
+  "url": {
+   "type": "string"
+  },
+  "identifier": {
+   "type": "string"
+  },
+  "mushaf": {
+   "enum": [
+    "hafs-kfqc-1441",
+    "hafs-kfqc-1405"
+   ]
+  },
+  "title": {
+   "type": "string"
+  },
+  "family": {
+   "type": "string"
+  },
+  "file": {
+   "type": "string"
+  },
+  "text_source": {
+   "type": "object",
+   "required": [
+    "repository",
+    "file",
+    "commit",
+    "column"
+   ]
+  },
+  "fields": {
+   "const": [
+    "code",
+    "kind",
+    "surah",
+    "ayah",
+    "word",
+    "number",
+    "line",
+    "text",
+    "drawn",
+    "joined"
+   ]
+  },
+  "pages": {
+   "type": "array",
+   "minItems": 604,
+   "maxItems": 604,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "page",
+     "codes",
+     "headings"
+    ],
+    "properties": {
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 604
+     },
+     "codes": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "minItems": 10,
+       "maxItems": 10,
+       "prefixItems": [
+        {
+         "type": "string",
+         "pattern": "^[0-9A-F]{4}$"
+        },
+        {
+         "enum": [
+          "word",
+          "half",
+          "sign",
+          "rub",
+          "sajdah",
+          "ayah"
+         ]
+        },
+        {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 114
+        },
+        {
+         "type": "integer",
+         "minimum": 1
+        },
+        {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 15
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "boolean"
+        },
+        {
+         "type": [
+          "array",
+          "null"
+         ],
+         "items": {
+          "type": "string"
+         }
+        }
+       ]
+      }
+     },
+     "v1": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "code",
+        "covers"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "code": {
+         "type": "string",
+         "pattern": "^[0-9A-F]{4}$"
+        },
+        "covers": {
+         "type": "array",
+         "minItems": 2,
+         "items": {
+          "type": "string",
+          "pattern": "^[0-9A-F]{4}$"
+         }
+        }
+       }
+      }
+     },
+     "headings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "line",
+        "kind",
+        "surah",
+        "code"
+       ],
+       "properties": {
+        "line": {
+         "type": "integer"
+        },
+        "kind": {
+         "enum": [
+          "surah-name",
+          "basmalah"
+         ]
+        },
+        "surah": {
+         "type": "integer"
+        },
+        "code": {
+         "type": "null"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
