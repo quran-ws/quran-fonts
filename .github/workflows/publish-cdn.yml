@@ -1,10 +1,8 @@
-# Mirror a release to cdn.quran.ws/fonts/quranws/. Versions are immutable: this runs once per
-# release and refuses to overwrite a folder that already exists.
+# Mirror a release to cdn.quran.ws/fonts/quranws/. Started by hand, once per release: it needs the
+# R2 secrets in the environment `cdn`. It refuses to overwrite a folder that already exists.
 name: publish-cdn
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       version:
