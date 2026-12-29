@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuranWS: صفحة من المصحف</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; text-align: center; }
+  #page { font-size: 4.6vmin; line-height: 1.75; margin-top: 16px; }
+  .line { white-space: nowrap; min-height: 1.75em; }
+</style>
+<form id="choose">
+  <label>المصحف <select name="m"><option>1441</option><option>1405</option></select></label>
+  <label>الصفحة <input name="n" type="number" min="1" max="604" value="3"></label>
+  <label>الوزن <select name="w"><option value="300">Light</option><option value="400" selected>Normal</option><option value="700">Bold</option></select></label>
+</form>
+<div id="page"></div>
+<script>
+// Served from the root of the repository; set BASE to a folder that has hafs-kfqc-1441/Normal/... as on the CDN.
+const BASE = new URLSearchParams(location.search).get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.0/';
+for (const m of ['1405', '1441']) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${BASE}css/hafs-kfqc-${m}.css">`);
+const form = document.getElementById('choose'), page = document.getElementById('page'), indexes = {};
+async function show() {
+  const m = form.m.value, n = +form.n.value, w = form.w.value;
+  if (!(n >= 1 && n <= 604)) return;
+  indexes[m] ||= fetch(`../index/hafs-kfqc-${m}.json`).then(r => r.json());
+  const p = (await indexes[m]).pages[n - 1], lines = new Map();
+  for (const r of p.codes) lines.set(r[6], (lines.get(r[6]) || '') + String.fromCodePoint(parseInt(r[0], 16)));
+  page.style.fontFamily = `"QuranWS ${m} P${String(n).padStart(3, '0')}"`;
+  page.style.fontWeight = w;
+  page.replaceChildren(...[...lines.keys()].sort((a, b) => a - b).map(k => {
+    const d = document.createElement('div');
+    d.className = 'line';
+    d.textContent = lines.get(k);
+    return d;
+  }));
+}
+form.addEventListener('input', show);
+show();
+</script>
+</html>

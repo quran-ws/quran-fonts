@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Make the GitHub release of one version from the files in dist/.
+#
+#   scripts/release.sh v1.0.0               # check, then create the release with its assets
+#   scripts/release.sh v1.0.0 --stage-only  # check and list, create nothing
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+VERSION="${1:?usage: release.sh <tag> [--stage-only]}"; shift
+STAGE_ONLY=0
+for arg in "$@"; do
+  case "$arg" in
+    --stage-only) STAGE_ONLY=1 ;;
+    *) echo "unknown flag: $arg" >&2; exit 2 ;;
+  esac
+done
+
+[ -z "$(git status --porcelain)" ] || { echo "the tree has changes that are not committed" >&2; exit 1; }
+python3 scripts/check.py --fonts dist
+ASSETS=(dist/hafs-kfqc-{1405,1441}{,-light,-bold}-woff2.zip dist/SHA256SUMS)
+ls -l "${ASSETS[@]}"
+
+[ "$STAGE_ONLY" = 1 ] && { echo "== staged only: nothing released"; exit 0; }
+
+gh release create "$VERSION" "${ASSETS[@]}" --repo quran-ws/quran-fonts --title "$VERSION" \
+  --notes "QuranWS 1405 and QuranWS 1441 word fonts, weights Light, Normal and Bold, 604 pages each. Terms: NOTICE.md."
