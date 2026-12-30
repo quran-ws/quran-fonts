@@ -1,6 +1,6 @@
 # QuranWS word font index
 
-By Quran.ws (https://quran.ws). One index for each mushaf: `hafs-kfqc-1441.json` / `.csv` and `hafs-kfqc-1405.json` / `.csv`.
+By Quran.ws (https://quran.ws). One index for each mushaf: `hafs-kfgqpc-1441.json` / `.csv` and `hafs-kfgqpc-1405.json` / `.csv`.
 The fonts have one file for each page (`quranws-1441-p001.woff2`, family `QuranWS 1441 P001`; `QuranWS 1405` likewise), in the weights Light, Normal and Bold, and one character for each word.
 As in the V1 fonts of the Complex, most codes also have a second code point below U+0100 that gives the same glyph; the index lists the first codes only.
 

@@ -17,7 +17,7 @@ done
 
 [ -z "$(git status --porcelain)" ] || { echo "the tree has changes that are not committed" >&2; exit 1; }
 python3 scripts/check.py --fonts dist
-ASSETS=(dist/hafs-kfqc-{1405,1441}{,-light,-bold}-woff2.zip dist/SHA256SUMS)
+ASSETS=(dist/hafs-kfgqpc-{1405,1441}{,-light,-bold}-woff2.zip dist/SHA256SUMS)
 ls -l "${ASSETS[@]}"
 
 [ "$STAGE_ONLY" = 1 ] && { echo "== staged only: nothing released"; exit 0; }

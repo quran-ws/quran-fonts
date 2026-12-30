@@ -20,8 +20,8 @@ def primary(c):
 
 
 def index(m):
-    I = json.loads((ROOT / f'index/hafs-kfqc-{m}.json').read_text(encoding='utf-8'))
-    if I['mushaf'] != f'hafs-kfqc-{m}' or I['family'] != f'QuranWS {m} P{{page:03d}}' or I['file'] != f'quranws-{m}-p{{page:03d}}.woff2' or I['author'] != 'Quran.ws':
+    I = json.loads((ROOT / f'index/hafs-kfgqpc-{m}.json').read_text(encoding='utf-8'))
+    if I['mushaf'] != f'hafs-kfgqpc-{m}' or I['family'] != f'QuranWS {m} P{{page:03d}}' or I['file'] != f'quranws-{m}-p{{page:03d}}.woff2' or I['author'] != 'Quran.ws':
         fail(m, 'index: family, file name or author')
     if [p['page'] for p in I['pages']] != list(range(1, 605)):
         fail(m, 'index: pages')
@@ -40,11 +40,11 @@ def index(m):
                         words.append(k)
     if len(words) != 77432 or words != sorted(set(words)):
         fail(m, 'index: the words are not each once and in order', len(words))
-    rows = list(csv.reader((ROOT / f'index/hafs-kfqc-{m}.csv').open(encoding='utf-8')))[1:]
+    rows = list(csv.reader((ROOT / f'index/hafs-kfgqpc-{m}.csv').open(encoding='utf-8')))[1:]
     in_json = sum(len(p['codes']) + len(p['headings']) + len(p.get('v1', [])) for p in I['pages'])
     if len(rows) != in_json:
         fail(m, 'csv and json differ', len(rows), in_json)
-    if (ROOT / f'css/hafs-kfqc-{m}.css').read_text() != style.css(m):
+    if (ROOT / f'css/hafs-kfgqpc-{m}.css').read_text() != style.css(m):
         fail(m, 'css is not the one scripts/css.py writes')
     return I
 
@@ -67,7 +67,7 @@ def fonts(folder, indexes):
     for m, I in indexes.items():
         advances = {}
         for w, klass in (('Normal', 400), ('Light', 300), ('Bold', 700)):
-            name = f'hafs-kfqc-{m}' + ('' if w == 'Normal' else '-' + w.lower()) + '-woff2'
+            name = f'hafs-kfgqpc-{m}' + ('' if w == 'Normal' else '-' + w.lower()) + '-woff2'
             path = folder / f'{name}.zip'
             if hashlib.sha256(path.read_bytes()).hexdigest() != sums.get(path.name):
                 fail(path.name, 'checksum')

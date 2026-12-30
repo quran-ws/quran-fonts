@@ -5,9 +5,9 @@
 #   scripts/publish-cdn.sh v1.0.0 --stage-only     # build the tree and the manifest, upload nothing
 #   scripts/publish-cdn.sh v1.0.0 --from=dist      # take the zips from a folder instead of the release
 #
-#   fonts/quranws/v1.0.0/hafs-kfqc-1441/Normal/quranws-1441-p001.woff2
-#   fonts/quranws/v1.0.0/css/hafs-kfqc-1441.css
-#   fonts/quranws/v1.0.0/index/hafs-kfqc-1441.json
+#   fonts/quranws/v1.0.0/hafs-kfgqpc-1441/Normal/quranws-1441-p001.woff2
+#   fonts/quranws/v1.0.0/css/hafs-kfgqpc-1441.css
+#   fonts/quranws/v1.0.0/index/hafs-kfgqpc-1441.json
 #
 # A version folder is written once and never rewritten. Fonts come from the release zips, each
 # checked against SHA256SUMS. CSS, index and licence come from this checkout.
@@ -42,10 +42,10 @@ fi
 for m in 1405 1441; do
   for w in Light Normal Bold; do
     suffix=$([ $w = Normal ] && echo "" || echo "-${w,,}")
-    zip="$FROM/hafs-kfqc-$m$suffix-woff2.zip"
-    mkdir -p "$SRC/hafs-kfqc-$m/$w"
-    unzip -q -j -o "$zip" '*.woff2' -d "$SRC/hafs-kfqc-$m/$w"
-    got=$(find "$SRC/hafs-kfqc-$m/$w" -name '*.woff2' | wc -l | tr -d ' ')
+    zip="$FROM/hafs-kfgqpc-$m$suffix-woff2.zip"
+    mkdir -p "$SRC/hafs-kfgqpc-$m/$w"
+    unzip -q -j -o "$zip" '*.woff2' -d "$SRC/hafs-kfgqpc-$m/$w"
+    got=$(find "$SRC/hafs-kfgqpc-$m/$w" -name '*.woff2' | wc -l | tr -d ' ')
     [ "$got" = 604 ] || { echo "$zip: $got fonts, not 604" >&2; exit 1; }
   done
 done
@@ -58,7 +58,7 @@ while IFS= read -r f; do
   printf '%s\t%s\t%s\n' "$f" "$(wc -c < "$SRC/$f" | tr -d ' ')" "$(sha256 "$SRC/$f")" >> "$STAGE/.files.tsv"
 done < "$STAGE/.files"
 jq -n --arg version "$(cdn_version "$VERSION")" --arg base "https://$CDN_HOST/$PREFIX/" --rawfile tsv "$STAGE/.files.tsv" '
-  {version: $version, base: $base, mushafs: ["hafs-kfqc-1405", "hafs-kfqc-1441"],
+  {version: $version, base: $base, mushafs: ["hafs-kfgqpc-1405", "hafs-kfgqpc-1441"],
    files: ($tsv | rtrimstr("\n") | split("\n") | map(split("\t") | {name: .[0], bytes: (.[1]|tonumber), sha256: .[2]}))}
 ' > "$STAGE/manifest.json"
 echo "== $(wc -l < "$STAGE/.files" | tr -d ' ') objects + manifest, $(du -sh "$SRC" | cut -f1)"

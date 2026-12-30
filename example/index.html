@@ -15,14 +15,14 @@
 </form>
 <div id="page"></div>
 <script>
-// Served from the root of the repository; set BASE to a folder that has hafs-kfqc-1441/Normal/... as on the CDN.
+// Served from the root of the repository; set BASE to a folder that has hafs-kfgqpc-1441/Normal/... as on the CDN.
 const BASE = new URLSearchParams(location.search).get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.0/';
-for (const m of ['1405', '1441']) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${BASE}css/hafs-kfqc-${m}.css">`);
+for (const m of ['1405', '1441']) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${BASE}css/hafs-kfgqpc-${m}.css">`);
 const form = document.getElementById('choose'), page = document.getElementById('page'), indexes = {};
 async function show() {
   const m = form.m.value, n = +form.n.value, w = form.w.value;
   if (!(n >= 1 && n <= 604)) return;
-  indexes[m] ||= fetch(`../index/hafs-kfqc-${m}.json`).then(r => r.json());
+  indexes[m] ||= fetch(`../index/hafs-kfgqpc-${m}.json`).then(r => r.json());
   const p = (await indexes[m]).pages[n - 1], lines = new Map();
   for (const r of p.codes) lines.set(r[6], (lines.get(r[6]) || '') + String.fromCodePoint(parseInt(r[0], 16)));
   page.style.fontFamily = `"QuranWS ${m} P${String(n).padStart(3, '0')}"`;

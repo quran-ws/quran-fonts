@@ -8,19 +8,21 @@ Word fonts of the Madinah Mushaf, Hafs from Asim, by [Quran.ws](https://quran.ws
 
 | id | family (page N) | writing | pages | weights |
 |---|---|---|---|---|
-| `hafs-kfqc-1405` | `QuranWS 1405 P00N` | Madinah Mushaf, 1405H writing, Hafs from Asim | 604 | Light (300), Normal (400), Bold (700) |
-| `hafs-kfqc-1441` | `QuranWS 1441 P00N` | Madinah Mushaf, 1441H, Hafs from Asim | 604 | Light (300), Normal (400), Bold (700) |
+| `hafs-kfgqpc-1405` | `QuranWS 1405 P00N` | Madinah Mushaf, 1405H writing, Hafs from Asim | 604 | Light (300), Normal (400), Bold (700) |
+| `hafs-kfgqpc-1441` | `QuranWS 1441 P00N` | Madinah Mushaf, 1441H, Hafs from Asim | 604 | Light (300), Normal (400), Bold (700) |
 
 The format is WOFF2. What Quran.ws made is CC BY 4.0, and `scripts/` is MIT; the writing belongs to the King Fahd Complex ([NOTICE.md](NOTICE.md)).
 
 ## Get the fonts
 
+**The first release, v1.0.0, is being prepared: the zips and the CDN links below do not work yet.**
+
 The fonts are release assets, not files of this repository. Each zip holds one mushaf in one weight.
 
 | id | Normal | Light | Bold |
 |---|---|---|---|
-| `hafs-kfqc-1405` | `hafs-kfqc-1405-woff2.zip` | `hafs-kfqc-1405-light-woff2.zip` | `hafs-kfqc-1405-bold-woff2.zip` |
-| `hafs-kfqc-1441` | `hafs-kfqc-1441-woff2.zip` | `hafs-kfqc-1441-light-woff2.zip` | `hafs-kfqc-1441-bold-woff2.zip` |
+| `hafs-kfgqpc-1405` | `hafs-kfgqpc-1405-woff2.zip` | `hafs-kfgqpc-1405-light-woff2.zip` | `hafs-kfgqpc-1405-bold-woff2.zip` |
+| `hafs-kfgqpc-1441` | `hafs-kfgqpc-1441-woff2.zip` | `hafs-kfgqpc-1441-light-woff2.zip` | `hafs-kfgqpc-1441-bold-woff2.zip` |
 
 `SHA256SUMS` gives the digest of each.
 
@@ -35,7 +37,7 @@ https://cdn.quran.ws/fonts/quranws/v1.0.0/index/<id>.json
 ## Use
 
 ```html
-<link rel="stylesheet" href="https://cdn.quran.ws/fonts/quranws/v1.0.0/css/hafs-kfqc-1441.css">
+<link rel="stylesheet" href="https://cdn.quran.ws/fonts/quranws/v1.0.0/css/hafs-kfgqpc-1441.css">
 <div dir="rtl" style="font-family: 'QuranWS 1441 P003'">&#xFB51;&#xFB52;&#xFB53;</div>
 ```
 
