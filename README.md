@@ -15,7 +15,7 @@ Word fonts of the Madinah Mushaf, Hafs from Asim, by [Quran.ws](https://quran.ws
 | `hafs-kfgqpc-1405` | `hafs-kfgqpc-1405-p001` to `-p604` | Madinah Mushaf, 1405H writing | QCF V1 (`code_v1`) |
 | `hafs-kfgqpc-1441` | `hafs-kfgqpc-1441-p001` to `-p604` | Madinah Mushaf, 1441H | QCF V2 (`code_v2`, also the text of V4) |
 
-Each has 604 pages in five weights: Thin (100), ExtraLight (200), Light (300), Normal (400), Bold (700).
+Each has 604 pages in five weights: Thin (100), ExtraLight (200), Light (300), Normal (400), Bold (700). In lighter weights, dots and hamzas that touch in Normal may stand apart.
 
 ![The same words enlarged: hafs-kfgqpc-1405 beside QPC V1, hafs-kfgqpc-1441 beside QPC V2](docs/qpc-comparison.png)
 
