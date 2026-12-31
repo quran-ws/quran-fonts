@@ -49,9 +49,9 @@ A full page from `index/`: [`example/`](../example/index.html).
 In the print, the lines of 1405 do not stand on an even grid, a few short lines are off the centre, and the font size that fits the page box changes from page to page. `index/hafs-kfgqpc-<year>-layout.json` gives what the simple rule leaves out:
 
 ```json
-{"page": 3, "font_size": 0.064819,
- "lines": [[1, 0.966186, 0.128913], ...],
- "headings": [[1, "surah-name", 2, 0.18, 0.02, 0.64, 0.07], ...]}
+{"page": 50, "font_size": 0.060514,
+ "lines": [[3, 0.973712, 0.300364], ...],
+ "headings": [[1, "surah-name", 3, 0.3787, 0.02981, 0.23453, 0.08071], ...]}
 ```
 
 All numbers are shares of the page width. The page is 1 wide and `page_height` (1.594203) high.
