@@ -18,6 +18,7 @@ done
 [ -f "docs/releases/$VERSION.md" ] || { echo "no release notes: docs/releases/$VERSION.md" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "the tree has changes that are not committed" >&2; exit 1; }
 python3 scripts/check.py --fonts dist
+python3 scripts/check-lines.py --fonts dist          # no line leaves 3 % of the QCF line; fetches the QCF fonts once
 ASSETS=(dist/hafs-kfgqpc-{1405,1441}{,-thin,-extralight,-light,-bold}-{woff2,ttf}.zip dist/SHA256SUMS)
 ls -l "${ASSETS[@]}"
 

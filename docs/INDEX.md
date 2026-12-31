@@ -35,6 +35,10 @@ Surah names and basmalahs are **not** in the fonts and have no code. Each page l
 
 In JSON each code is an array in the order of `fields`. The schema is `word-font-index.schema.json`. `qpc_only` lists `{"codes": [...], "same_as": [...]}`. In the CSV those codes are rows of kind `qpc_only` with the column `same_as`; the last column names the author.
 
+## Printed lines in one small file
+
+`index/hafs-kfgqpc-1441-lines.json` gives, for each page, the printed lines of the 1441H print and the QCF V2 codes on each: `pages[page - 1]` is a list of `[line, codes]`. An app that keeps `code_v2` takes its line numbers from it ([README.md](../README.md#v2-change-the-font-file-and-the-line-numbers)). `scripts/lines.py` makes it from `hafs-kfgqpc-1441.json`.
+
 ## Exact line positions
 
 A page set from the index needs `direction: rtl; unicode-bidi: bidi-override`: the added codes are private-use characters ([LAYOUT.md](LAYOUT.md)).

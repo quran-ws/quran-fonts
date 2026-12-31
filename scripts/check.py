@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import css as style
+import lines
 
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = []
@@ -159,6 +160,9 @@ def one(z, name, kind, m, w, klass, I, advances, seen):
 
 if __name__ == '__main__':
     indexes = {m: index(m) for m in ('1405', '1441')}
+    listed = ROOT / f'index/{lines.NAME}-lines.json'
+    if not listed.is_file() or listed.read_text(encoding='utf-8') != lines.made():
+        fail('1441', 'the lines file is not the one scripts/lines.py writes')
     if sys.argv[1:2] == ['--fonts']:
         fonts(Path(sys.argv[2]), indexes)
     for x in FAULTS[:50]:

@@ -1,12 +1,12 @@
 # quran-fonts
 
-**These fonts are compatible with the QPC (QCF) page fonts V1 and V2: same codes, sharper drawing. Change the font file, keep your text.**
+**These fonts use the codes of the QPC (QCF) page fonts V1 and V2, with a sharper drawing. In place of V1 you change the font file only. In place of V2 you change the font file and take the line numbers of the 1441H print.**
 
-> **متوافقة مع خطوط صفحات QPC (QCF) الإصدارين V1 وV2: الرموز نفسها برسمٍ أوضح. غيّر ملف الخط وأبقِ النص.**
+> **رموزها رموز خطوط صفحات QPC (QCF) الإصدارين V1 وV2، ورسمها أوضح. بدل V1 تغيّر ملف الخط وحده، وبدل V2 تغيّر ملف الخط وتأخذ أرقام أسطر مصحف 1441هـ.**
 
 Word fonts of the Madinah Mushaf, Hafs from Asim, by [Quran.ws](https://quran.ws): one font file for each of the 604 pages, one character for each word, so a page shows exactly the printed words.
 
-> خطوط كلمات لمصحف المدينة برواية حفص عن عاصم: خطٌّ لكل صفحة، ورمزٌ لكل كلمة، وتحل محل خطوط QCF دون تغيير النص.
+> خطوط كلمات لمصحف المدينة برواية حفص عن عاصم: خطٌّ لكل صفحة، ورمزٌ لكل كلمة، وتحل محل خطوط QCF بالرموز نفسها.
 
 ![One line of page 3 in five weights, hafs-kfgqpc-1405 and hafs-kfgqpc-1441](docs/preview.png)
 
@@ -21,7 +21,7 @@ Each has 604 pages in five weights: Thin (100), ExtraLight (200), Light (300), N
 
 ## Replace the QPC (QCF) fonts
 
-Your text stays. Change only the address of each page font:
+### V1: change the font file only
 
 ```css
 /* before */
@@ -30,7 +30,26 @@ Your text stays. Change only the address of each page font:
 @font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1405/Normal/hafs-kfgqpc-1405-p003.woff2"); }
 ```
 
-The drawing, the ayah marker and some line breaks differ, and the fonts have no tajweed colours. What we measured, and every difference: [docs/QPC-COMPATIBILITY.md](docs/QPC-COMPATIBILITY.md).
+Tested on all 604 pages with `code_v1` on `line_v1`: no line is more than 3 % wider or narrower than in V1. Three words are on another line in the 1405H print, and those lines are up to 1.1 % wider than the page.
+
+### V2: change the font file and the line numbers
+
+The codes are the same. `line_v2` follows other line ends than the 1441H print that `hafs-kfgqpc-1441` draws: 1,641 of the 8,820 lines do not hold the same words and ayah marks (2,848 words on 126 pages, and 736 ayah marks).
+
+If you keep `line_v2`, 1,384 lines are more than 3 % wider or narrower than in V2, up to 38 % wider and 20 % narrower: such a line runs out of the page or ends short. Sharing the space between words does not repair it.
+
+Take the line of each code from [index/hafs-kfgqpc-1441-lines.json](index/hafs-kfgqpc-1441-lines.json) (331 KB, 22 KB with gzip; copy it into your app):
+
+<!-- lines-sample -->
+```js
+const { pages } = await (await fetch('index/hafs-kfgqpc-1441-lines.json')).json()
+const lineOf = new Map(pages[page - 1].flatMap(([line, codes]) => [...codes].map(code => [code, line])))
+for (const word of words) word.line = lineOf.get(word.code_v2[0])   // in place of word.line_v2
+```
+
+`page` is `v2_page`, which does not change, and `words` are the words of that page. One QPC word, 13:37:8 on page 254, has two codes that the print puts on two lines: look up each code of it. The same lines are in `index/hafs-kfgqpc-1441.json`, which the CDN of v1.0.0 already serves. The line numbers of V4 give the same result except at two words ([docs/QPC-COMPATIBILITY.md](docs/QPC-COMPATIBILITY.md#lines)).
+
+The drawing and the ayah marker differ, and the fonts have no tajweed colours. What we measured, and every difference: [docs/QPC-COMPATIBILITY.md](docs/QPC-COMPATIBILITY.md).
 
 ## Set a page
 
@@ -66,6 +85,7 @@ The style sheet names every page, but a browser downloads a font only when text 
 ```sh
 python3 scripts/check.py                 # the index and the style sheets
 python3 scripts/check.py --fonts dist    # and the release zips (needs fonttools, brotli)
+python3 scripts/check-lines.py           # no line leaves 3 % of the QCF line (fetches the QCF fonts; needs node)
 ```
 
 ## Terms

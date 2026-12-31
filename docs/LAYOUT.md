@@ -143,7 +143,7 @@ So:
 
 ## Where V2 text differs
 
-If your text is laid out by `line_v2`, 2,847 words of 1441 on 125 pages are on another line than in the 1441H print. `index/` gives the lines of the 1441H print. See [QPC-COMPATIBILITY.md](QPC-COMPATIBILITY.md).
+Do not lay out 1441 by `line_v2`: 1,641 of its 8,820 lines differ from the 1441H print (2,848 words on 126 pages, and 736 ayah marks). Take the lines from `index/`; `index/hafs-kfgqpc-1441-lines.json` is the small file for this. See [QPC-COMPATIBILITY.md](QPC-COMPATIBILITY.md).
 
 ## Other platforms
 
