@@ -46,6 +46,11 @@
   .bsm span { display: inline-block }
   .gone { position: absolute; inset: 40% 8% auto; font-size: max(14px, 3cqw); color: #7a2e1d; direction: inherit }
   #switch { display: none }
+  #warn { margin: 0 auto 8px; font-size: 15px; color: #7a4b00 }
+  #warn button { min-height: 32px; padding: 2px 10px; font-size: 14px; color: var(--link); border-color: var(--link) }
+  @media (prefers-color-scheme: dark) { #warn { color: #f0c478 } }
+  #row2 { margin-top: 8px }
+  #options > summary { display: none }
   .ln.mark::before { content: ""; position: absolute; left: 8cqw; right: 8cqw; bottom: -.55em; height: 1.45em; background: rgba(120,170,235,.22); z-index: -1 }
   /* one over the other: Quran.ws in blue, QPC in red, on one leaf; where they agree the colours make a dark one */
   #stage.over { display: grid; justify-content: center }
@@ -68,10 +73,30 @@
   footer { max-width: 760px; margin: 14px auto 0; font-size: 14px; color: var(--soft) }
   @media (max-width: 760px) {
     body { padding: 10px 8px 20px }
-    #switch { display: flex; justify-content: center; margin-top: 6px }
+    body { display: flex; flex-direction: column }
+    h1 { font-size: 17px; margin-bottom: 6px }
+    #warn { font-size: 13px; line-height: 1.5; margin-bottom: 6px }
+    .bar { gap: 6px; flex-wrap: nowrap }
+    .bar > label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    .bar > label:first-child { flex: 0 1 150px; min-width: 0 }
+    #surah { width: 100%; min-width: 0 }
+    #page { width: 62px }
+    .bar button { padding: 4px 8px }
+    #options .bar > label:first-child { flex: none }
+    #options #pair { width: auto }
+    #row2 { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; margin-top: 6px }
+    #options > summary { display: block; cursor: pointer; min-height: 40px; padding: 7px 14px; font-size: 15px; background: var(--card); border: 1px solid var(--line); border-radius: 8px }
+    #options[open] { flex-basis: 100%; order: 1 }
+    #options[open] > summary { width: max-content; margin: 0 auto 8px }
+    #options .bar { flex-wrap: wrap }
+    #options .bar > label > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none }
+    #say { order: 1 }
+    #places { order: 2; width: 100% }
+    footer { order: 3 }
+    #switch { display: flex; justify-content: center }
     #switch.hide { display: none }
     .over .side.off { visibility: visible }
-    #switch button { border-radius: 0; min-width: 130px }
+    #switch button { border-radius: 0; min-width: 100px }
     #switch button:first-child { border-start-start-radius: 8px; border-end-start-radius: 8px }
     #switch button:last-child { border-start-end-radius: 8px; border-end-end-radius: 8px }
     #switch button[aria-pressed=true] { background: var(--link); border-color: var(--link); color: var(--desk) }
@@ -81,14 +106,22 @@
     .side.off { visibility: hidden }
     input[type=range] { width: 90px }
   }
+  @media (max-width: 380px) { h1 { font-size: 15px } }
   @media (prefers-reduced-motion: reduce) { .page { transition: none } }
 </style>
 
 <h1 data-t="title"></h1>
+<p id="warn" hidden><span data-t="warn"></span> <button id="use" type="button" data-t="use"></button></p>
 <div class="bar">
   <label><span data-t="surah"></span><select id="surah"></select></label>
   <label><span data-t="page"></span><input id="page" type="number" min="1" max="604" inputmode="numeric"></label>
   <span class="group"><button id="prev" type="button"></button><button id="next" type="button"></button></span>
+</div>
+<div id="row2">
+  <div id="switch" role="group"><button type="button" data-side="0">Quran.ws</button><button type="button" data-side="1">QPC</button></div>
+  <details id="options">
+  <summary data-t="options"></summary>
+  <div class="bar">
   <label><span data-t="pair"></span><select id="pair">
     <option value="1405">hafs-kfgqpc-1405 / QPC V1</option><option value="1441">hafs-kfgqpc-1441 / QPC V2</option></select></label>
   <label><span data-t="weight"></span><select id="weight">
@@ -98,10 +131,11 @@
   <label><span data-t="layout"></span><select id="layout"><option value="same" data-t="sameLayout"></option><option value="own" data-t="ownLayout"></option></select></label>
   <label><input id="over" type="checkbox"><span data-t="over"></span></label>
   <button id="lang" type="button"></button>
+  </div>
+  </details>
 </div>
 <p id="say" aria-live="polite"></p>
 <p id="legend"><b>Quran.ws</b> · <b>QPC</b></p>
-<div id="switch" role="group"><button type="button" data-side="0">Quran.ws</button><button type="button" data-side="1">QPC</button></div>
 <div id="stage">
   <section class="side"><h2></h2><div class="view" tabindex="0"><div class="leaf"><div class="page"><div class="sheet"></div></div></div></div></section>
   <section class="side"><h2></h2><div class="view" tabindex="0"><div class="leaf"><div class="page"><div class="sheet"></div></div></div></div></section>
@@ -133,6 +167,7 @@ const TEXT = {
         about: 'النص في الجهتين مبني على رموز الكلمات نفسها، اضغط كلمة لتظهر في الجهتين. أسماء السور والبسملة ليست من المقارنة: اسم السورة مكتوب بخط جهازك، والبسملة مرسومة برموز أول آية في الفاتحة من خط كل جهة.',
         credit: 'خطوط QPC من مجمع الملك فهد لطباعة المصحف الشريف، وتُحمّل وقت العرض من Quran Foundation ‏(verses.quran.foundation) ولا نسخة منها عندنا، ورموز كلماتها وسطورها من api.quran.com. تظهر كل كلمة منها في صندوق مستقل دون تقنين المسافات (kerning).',
         measured: 'ما قيس من الفروق (بالإنجليزية)',
+        options: 'خيارات', warn: 'في هذه الصفحة أسطر يختلف عرضها أكثر من 3%.', use: 'استخدام أسطر طبعة 1441هـ',
         layout: 'السطور', sameLayout: 'واحدة للجهتين (يتغير الخط فقط)', ownLayout: 'كل جهة بسطورها', over: 'ضع إحداهما فوق الأخرى',
         oneLayout: 'سطور QPC وكلماتها في الجهتين، والذي تغيّر ملف الخط وحده.', here: n => `في هذه الصفحة سطور فيها فرق كبير: ${n}.`,
         places: 'المواضع التي فيها فرق كبير', placesAbout: 'قِيست بتبديل ملف الخط وحده على سطور QPC. اضغط موضعًا لعرضه.', kind: 'النوع', all: 'كلها',
@@ -146,6 +181,7 @@ const TEXT = {
         about: 'Both sides are set from the same word codes. Tap a word to light it on both sides. Surah names and basmalah lines are not part of the comparison: the name is in your device’s font, and the basmalah is set with the codes of the first ayah of Al-Fatihah in each side’s own font.',
         credit: 'The QPC fonts are by the King Fahd Glorious Quran Printing Complex, loaded at view time from Quran Foundation (verses.quran.foundation), with no copy of them here; their word codes and lines come from api.quran.com. Each QPC word is in its own box, with kerning off.',
         measured: 'The measured differences',
+        options: 'Options', warn: 'Some lines of this page are more than 3% off in width.', use: 'Use the lines of the 1441H print',
         layout: 'Lines', sameLayout: 'Same for both (only the font changes)', ownLayout: 'Each side its own', over: 'One over the other',
         oneLayout: 'QPC’s lines and words on both sides; only the font file differs.', here: n => `Lines with a large difference on this page: ${n}.`,
         places: 'Places with a large difference', placesAbout: 'Measured with only the font file swapped, on QPC’s own lines. Choose a place to see it.', kind: 'Kind', all: 'All',
@@ -322,6 +358,9 @@ async function show() {
 
 // what differs on the shown page: said, never hidden
 function say() {
+  // same lines on both sides of V2: where a line of this page is off because the print breaks it elsewhere, offer the print's lines
+  $('#warn').hidden = !(drawn && drawn.pair === '1441' && state.layout === 'same'
+    && (places?.['1441'] || []).some(p => p[0] === drawn.n && p[4] && (p[2] === 'w' || p[2] === 'o')));
   const t = TEXT[state.lang];
   if (!drawn) return void ($('#say').textContent = '');
   if (state.layout === 'same') {
@@ -442,6 +481,9 @@ $('#prev').addEventListener('click', () => go(state.page - 1));
 $('#next').addEventListener('click', () => go(state.page + 1));
 $('#pair').addEventListener('change', e => { state.pair = e.target.value; lit = null; state.line = 0; show() });
 $('#layout').addEventListener('change', e => { state.layout = e.target.value; state.line = 0; show() });
+$('#use').addEventListener('click', () => { state.layout = 'own'; state.line = 0; pick(0); show() });
+const fold = () => $('#options').open = !phone.matches;
+fold(); phone.addEventListener('change', fold);
 $('#over').addEventListener('change', e => { state.over = e.target.checked; overlay(); writeHash() });
 $('#weight').addEventListener('change', e => { state.w = +e.target.value; show() });
 $('#lang').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; labels(); say(); size(false); writeHash() });
