@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Quran.ws, https://quran.ws">
@@ -21,7 +21,7 @@
   input[type=range] { width: 130px; padding: 0 }
   .group { display: flex; align-items: center; gap: 6px }
   #say { margin: 8px auto 0; font-size: 15px; color: var(--soft); min-height: 1.6em; max-width: 900px }
-  #stage { display: flex; justify-content: center; align-items: flex-start; gap: 22px; margin-top: 6px }
+  #stage { display: flex; justify-content: center; align-items: flex-start; gap: 16px; margin-top: 6px }
   .side h2 { font-size: 16px; font-weight: 600; margin: 0 0 4px }
   .view { overflow: auto; direction: ltr; padding: 0 0 14px; scrollbar-width: thin }
   .leaf { position: relative; background: var(--leaf); color: #111; container-type: inline-size; direction: rtl; margin: 0 auto;
@@ -45,7 +45,6 @@
   .bsm { position: absolute; display: flex; align-items: center; justify-content: center; line-height: 1; white-space: nowrap; unicode-bidi: bidi-override; direction: rtl; font-kerning: none }
   .bsm span { display: inline-block }
   .gone { position: absolute; inset: 40% 8% auto; font-size: max(14px, 3cqw); color: #7a2e1d; direction: inherit }
-  #switch { display: none }
   #warn { margin: 0 auto 8px; font-size: 15px; color: #7a4b00 }
   #warn button { min-height: 32px; padding: 2px 10px; font-size: 14px; color: var(--link); border-color: var(--link) }
   @media (prefers-color-scheme: dark) { #warn { color: #f0c478 } }
@@ -72,11 +71,11 @@
   #places li button[aria-current=true] { background: color-mix(in srgb, var(--link) 18%, transparent) }
   footer { max-width: 760px; margin: 14px auto 0; font-size: 14px; color: var(--soft) }
   @media (max-width: 760px) {
-    body { padding: 10px 8px 20px }
+    body { padding: 10px 4px 20px }
     body { display: flex; flex-direction: column }
     h1 { font-size: 17px; margin-bottom: 6px }
     #warn { font-size: 13px; line-height: 1.5; margin-bottom: 6px }
-    .bar { gap: 6px; flex-wrap: nowrap }
+    .bar { gap: 6px; flex-wrap: wrap }
     .bar > label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
     .bar > label:first-child { flex: 0 1 150px; min-width: 0 }
     #surah { width: 100%; min-width: 0 }
@@ -93,17 +92,8 @@
     #say { order: 1 }
     #places { order: 2; width: 100% }
     footer { order: 3 }
-    #switch { display: flex; justify-content: center }
-    #switch.hide { display: none }
-    .over .side.off { visibility: visible }
-    #switch button { border-radius: 0; min-width: 100px }
-    #switch button:first-child { border-start-start-radius: 8px; border-end-start-radius: 8px }
-    #switch button:last-child { border-start-end-radius: 8px; border-end-end-radius: 8px }
-    #switch button[aria-pressed=true] { background: var(--link); border-color: var(--link); color: var(--desk) }
-    #stage { display: grid; justify-content: center }
-    .side { grid-area: 1 / 1 }
-    .side h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-    .side.off { visibility: hidden }
+    #stage { gap: 6px }
+    .side h2 { font-size: 13px }
     input[type=range] { width: 90px }
   }
   @media (max-width: 380px) { h1 { font-size: 15px } }
@@ -116,9 +106,9 @@
   <label><span data-t="surah"></span><select id="surah"></select></label>
   <label><span data-t="page"></span><input id="page" type="number" min="1" max="604" inputmode="numeric"></label>
   <span class="group"><button id="prev" type="button"></button><button id="next" type="button"></button></span>
+  <button id="lang" type="button"></button>
 </div>
 <div id="row2">
-  <div id="switch" role="group"><button type="button" data-side="0">Quran.ws</button><button type="button" data-side="1">QPC</button></div>
   <details id="options">
   <summary data-t="options"></summary>
   <div class="bar">
@@ -130,7 +120,6 @@
   <datalist id="marks"></datalist>
   <label><span data-t="layout"></span><select id="layout"><option value="same" data-t="sameLayout"></option><option value="own" data-t="ownLayout"></option></select></label>
   <label><input id="over" type="checkbox"><span data-t="over"></span></label>
-  <button id="lang" type="button"></button>
   </div>
   </details>
 </div>
@@ -194,8 +183,8 @@ const TEXT = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const sides = $$('.side'), views = $$('.view'), leaves = $$('.leaf'), sheets = $$('.sheet');
 const phone = matchMedia('(max-width: 760px)');
-const steps = () => phone.matches ? [100, 130, 155, 185, 220] : [100, 145, 180, 210, 250, 300];
-const state = { pair: '1405', page: 3, zoom: 100, w: 400, layout: 'same', over: false, line: 0, lang: (navigator.language || 'ar').startsWith('ar') ? 'ar' : 'en', surah: 0 };
+const steps = () => [100, 145, 180, 210, 250, 300];
+const state = { pair: '1405', page: 3, zoom: 100, w: 400, layout: 'same', over: false, line: 0, lang: 'en', surah: 0 };
 
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -402,7 +391,7 @@ function list() {
 $('#places').addEventListener('toggle', list);
 $('#kind').addEventListener('change', list);
 function overlay() {
-  $('#stage').classList.toggle('over', state.over); $('#legend').classList.toggle('on', state.over); $('#switch').classList.toggle('hide', state.over);
+  $('#stage').classList.toggle('over', state.over); $('#legend').classList.toggle('on', state.over);
   $('#over').checked = state.over;
 }
 
@@ -439,9 +428,8 @@ const go = (n, surah = 0) => { n = Math.min(604, Math.max(1, Math.round(n) || st
 function size(keep = true) {
   const list = steps(), i = list.reduce((best, s, k) => Math.abs(s - state.zoom) < Math.abs(list[best] - state.zoom) ? k : best, 0);
   state.zoom = list[i];
-  const aspect = 1.1 / 1.6942, room = document.body.clientWidth - (phone.matches ? 16 : 32);
-  const tall = Math.max(460, Math.min(900, innerHeight - (phone.matches ? 250 : 240)));
-  const width = Math.floor(Math.min(tall * aspect, phone.matches ? room - 6 : (room - 22) / 2 - 6));
+  const aspect = 1.1 / 1.6942, room = document.body.clientWidth - (phone.matches ? 8 : 32);
+  const width = Math.floor(state.over ? Math.min(room, 900) - 6 : (room - (phone.matches ? 6 : 16)) / 2 - 6);   // each page takes half of the screen
   const view = views[0], at = [(view.scrollLeft + view.clientWidth / 2) / view.scrollWidth, (view.scrollTop + view.clientHeight / 2) / view.scrollHeight];
   const was = view.dataset.zoom;
   views.forEach((x, k) => {
@@ -472,19 +460,16 @@ const light = () => $$('.ln .w').forEach(w => w.classList.toggle('lit', w.datase
 $('#stage').addEventListener('click', e => { const w = e.target.closest('.ln .w'); lit = w && w.dataset.key !== lit ? w.dataset.key : null; light() });
 new MutationObserver(() => lit && light()).observe($('#stage'), { childList: true, subtree: true });
 
-const pick = i => { sides.forEach((s, k) => s.classList.toggle('off', k !== i)); $$('#switch button').forEach((b, k) => b.ariaPressed = k === i) };
-$$('#switch button').forEach(b => b.addEventListener('click', () => pick(+b.dataset.side)));
-
 $('#surah').addEventListener('change', e => go(surahs.first.get(+e.target.value), +e.target.value));
 $('#page').addEventListener('change', e => go(+e.target.value));
 $('#prev').addEventListener('click', () => go(state.page - 1));
 $('#next').addEventListener('click', () => go(state.page + 1));
 $('#pair').addEventListener('change', e => { state.pair = e.target.value; lit = null; state.line = 0; show() });
 $('#layout').addEventListener('change', e => { state.layout = e.target.value; state.line = 0; show() });
-$('#use').addEventListener('click', () => { state.layout = 'own'; state.line = 0; pick(0); show() });
+$('#use').addEventListener('click', () => { state.layout = 'own'; state.line = 0; show() });
 const fold = () => $('#options').open = !phone.matches;
 fold(); phone.addEventListener('change', fold);
-$('#over').addEventListener('change', e => { state.over = e.target.checked; overlay(); writeHash() });
+$('#over').addEventListener('change', e => { state.over = e.target.checked; overlay(); size(false); writeHash() });
 $('#weight').addEventListener('change', e => { state.w = +e.target.value; show() });
 $('#lang').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; labels(); say(); size(false); writeHash() });
 $('#zoom').addEventListener('input', e => zoomTo(+e.target.value));
@@ -493,7 +478,7 @@ $('#more').addEventListener('click', () => step(1));
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, select')) return;
   const act = { ArrowLeft: () => go(state.page + 1), ArrowRight: () => go(state.page - 1), PageDown: () => go(state.page + 1), PageUp: () => go(state.page - 1),
-    '+': () => step(1), '=': () => step(1), '-': () => step(-1), 0: () => zoomTo(0), s: () => pick(sides[0].classList.contains('off') ? 0 : 1) }[e.key];
+    '+': () => step(1), '=': () => step(1), '-': () => step(-1), 0: () => zoomTo(0) }[e.key];
   if (act) { e.preventDefault(); act() }
 });
 // Ctrl + wheel and a two-finger pinch over the pages move by the same steps
@@ -515,7 +500,7 @@ $('#stage').addEventListener('touchmove', e => {
 
 addEventListener('resize', () => size());
 addEventListener('hashchange', () => { readHash(); size(false); show() });
-phone.addEventListener('change', () => { pick(0); size(false) });
-readHash(); pick(0); labels(); size(false); show();
+phone.addEventListener('change', () => size(false));
+readHash(); labels(); size(false); show();
 </script>
 </html>
