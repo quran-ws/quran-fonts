@@ -65,6 +65,7 @@ Each page of 1441 has 1,859 units per em, so that a line is as wide as in V2. Pa
 
 ## What differs
 
+- File size. A page of 1405 is 115 KB as woff2 on average (165 KB in Bold); V1 packed the same way is about 80 KB. A page of 1441 is 76 KB (77 KB in Bold); V2 packed the same way is about 200 KB. The outlines keep all their points.
 - The drawing. These are other digital editions of the writing, so outlines, spacing inside a word and the design of the ayah marker differ.
 - Line breaks. 1405: 3 words of 77,431 are on another line than in V1. 1441: every word is on the page V2 puts it on, but 2,847 words on 125 pages are on another line than in V2. A text laid out by `line_v2` keeps the lines of V2; `index/` gives the lines of the 1441H print.
 - 19:38 (1441): V2 has one code (`FCD9`) for a sign that the 1441H print does not have. The code is here and its glyph is empty.
