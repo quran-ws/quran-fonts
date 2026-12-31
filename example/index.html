@@ -5,8 +5,9 @@
 <title>QuranWS: صفحة من المصحف</title>
 <style>
   body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; text-align: center; }
-  #page { font-size: 4.6vmin; line-height: 1.75; margin-top: 16px; }
-  .line { white-space: nowrap; min-height: 1.75em; }
+  /* docs/LAYOUT.md: the size comes from the page width, one line pitch, lines centred and never wrapped */
+  #page { --w: min(100vw - 32px, 57vh, 600px); width: var(--w); margin: 16px auto 0; }
+  .line { white-space: nowrap; text-align: center; height: var(--pitch); line-height: var(--pitch); }
 </style>
 <form id="choose">
   <label>المصحف <select name="m"><option>1441</option><option>1405</option></select></label>
@@ -27,11 +28,15 @@ async function show() {
   const p = (await indexes[m]).pages[n - 1], lines = new Map();
   for (const r of p.codes) lines.set(r[6], (lines.get(r[6]) || '') + String.fromCodePoint(parseInt(r[0], 16)));
   page.style.fontFamily = `"QuranWS ${m} P${String(n).padStart(3, '0')}"`;
+  page.style.fontSize = `calc(var(--w) / ${m === '1405' ? 15.4 : 16.5})`;
+  page.style.setProperty('--pitch', m === '1441' ? '1.714em' : n === 3 ? '1.44em' : '1.5em');
   page.style.fontWeight = w;
-  page.replaceChildren(...[...lines.keys()].sort((a, b) => a - b).map(k => {
+  // every line of the page: a line with no codes holds the place of a surah name or a basmalah
+  const count = Math.max(...lines.keys(), ...p.headings.map(h => h.line));
+  page.replaceChildren(...Array.from({ length: count }, (_, i) => i + 1).map(k => {
     const d = document.createElement('div');
     d.className = 'line';
-    d.textContent = lines.get(k);
+    d.textContent = lines.get(k) || '';
     return d;
   }));
 }

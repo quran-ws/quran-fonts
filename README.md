@@ -1,5 +1,9 @@
 # quran-fonts
 
+**These fonts are compatible with the QPC (QCF) page fonts V1 and V2: same codes, sharper drawing. Change the font file, keep your text.**
+
+> **متوافقة مع خطوط صفحات QPC (QCF) الإصدارين V1 وV2: الرموز نفسها برسمٍ أوضح. غيّر ملف الخط وأبقِ النص.**
+
 Word fonts of the Madinah Mushaf, Hafs from Asim, by [Quran.ws](https://quran.ws): one font file for each of the 604 pages, one character for each word, so a page shows exactly the printed words.
 
 > خطوط كلمات لمصحف المدينة برواية حفص عن عاصم: خطٌّ لكل صفحة، ورمزٌ لكل كلمة، وتحل محل خطوط QCF دون تغيير النص.
@@ -13,7 +17,9 @@ Word fonts of the Madinah Mushaf, Hafs from Asim, by [Quran.ws](https://quran.ws
 
 Each has 604 pages in five weights: Thin (100), ExtraLight (200), Light (300), Normal (400), Bold (700).
 
-## Replace the QCF fonts
+![The same words enlarged: QuranWS 1405 beside QPC V1, QuranWS 1441 beside QPC V2](docs/qpc-comparison.png)
+
+## Replace the QPC (QCF) fonts
 
 Your text stays. Change only the address of each page font:
 
@@ -25,6 +31,10 @@ Your text stays. Change only the address of each page font:
 ```
 
 The drawing, the ayah marker and some line breaks differ, and the fonts have no tajweed colours. What we measured, and every difference: [docs/QPC-COMPATIBILITY.md](docs/QPC-COMPATIBILITY.md).
+
+## Set a page
+
+Put the codes of a printed line one after another with no white space, one line per block, centred. [docs/LAYOUT.md](docs/LAYOUT.md) gives the rule, the font size and line pitch, and the common mistakes.
 
 ## Get the fonts
 

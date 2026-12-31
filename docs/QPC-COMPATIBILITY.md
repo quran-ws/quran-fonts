@@ -9,6 +9,8 @@ Each mushaf of this repository takes the place of one set of page fonts of the K
 
 These fonts are not made, reviewed or endorsed by the Complex.
 
+To set a page so that it matches the print: [LAYOUT.md](LAYOUT.md).
+
 The font files of the Complex do not name the year of their print. [Quranic Universal Library](https://qul.tarteel.ai/resources/mushaf-layout) gives V1 as the 1405H print, V2 as the 1421H print and V4 as the 1441H print. `QuranWS 1441` draws the 1441H print with the codes of V2: the pages are those of V2, some line breaks are not (below).
 
 ## Change the font file
@@ -38,9 +40,24 @@ Against the 604 page fonts of V1 and of V2 as `static.qurancdn.com` serves them,
 | height of a word (median of a page) | 1.027 | 0.985 |
 | bottom of a word, in ems above QCF | -0.014 | -0.066 |
 
-The codes are those of the text on every page. A second test compares the drawing of each code with the QCF glyph of the same code and with its neighbours. It flags 28 codes in 1405 and 672 in 1441 as more like a neighbour: the two editions draw some letters differently (a long kaf in one, a short one in the other). We looked at 56 of the 1441 cases; each showed the same word.
+### Every code shows its word
 
-The published word list of `api.quran.com` counts `بعد ما` as two words or one differently from us on pages 27, 177, 254, 262 and 451 (39 entries in 1405 and 40 in 1441 differ only in the word number). The glyphs agree. On page 475 (40:77) V2 files the waqf sign of the next word with the code before it; these fonts draw it in the same order.
+For each code, we compared the word that `api.quran.com` gives it with the word our glyph was cut from, as `index/` names it (surah, ayah, word, and ayah mark or word).
+
+| | codes compared | surah, ayah and kind equal | word number differs | of these, not explained by the way words are counted |
+|---|---|---|---|---|
+| 1405 | 88,246 | 88,246 | 39 | 0 |
+| 1441 | 88,186 | 88,186 | 41 | 1 |
+
+The numbers differ in five ayahs, because the two sources count one pair of words differently. The numbers of the later words of the ayah then move by one. Every such code is listed in [QPC-word-keys.tsv](QPC-word-keys.tsv).
+
+| ayah | words | in `api.quran.com` | in quran-text |
+|---|---|---|---|
+| 2:181, 8:6, 13:37 | بعد ما | one | two |
+| 37:130 | إل ياسين | one | two |
+| 15:7 | لو ما | two | one |
+
+The one other case is in 1441, 40:77 (`FCCA`): `api.quran.com` gives the waqf sign to ٱللَّهِ (word 4), and it stands after حَقٌّ (word 5). The glyph draws the sign that V2 draws at this code.
 
 The vertical metrics of all 604 pages equal those of the QCF font in ems (to one font unit), and all five weights have the same codes and advances.
 

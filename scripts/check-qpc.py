@@ -48,6 +48,20 @@ def published(folder, k_):
     return {n: [p[k] for k in sorted(p)] for n, p in pages.items()}
 
 
+# the ayahs where api.quran.com counts words other than quran-text: (surah, ayah) -> (its word number, words it holds here)
+COUNTED = {(2, 181): (3, 2), (8, 6): (4, 2), (13, 37): (8, 2), (37, 130): (3, 2), (15, 7): (1, 0.5)}
+
+
+def words_of(s, a, pos):
+    """the word numbers of quran-text for one word number of api.quran.com"""
+    at, n = COUNTED.get((s, a), (0, 1))
+    if not at or pos < at:
+        return {pos}
+    if n == 2:
+        return {at, at + 1} if pos == at else {pos + 1}
+    return {at} if pos <= at + 1 else {pos - 1}
+
+
 def raster(f):
     """code -> the drawing of its glyph, brought to one square: the same word looks alike, whatever its size and place."""
     f.flavor = None
@@ -151,7 +165,7 @@ def main():
                     words = [] if r is None else [(r[2], r[3], r[4])] + [(r[2], r[3], int(j.split(':')[-1])) for j in (r[9] or []) if r[1] != 'ayah']
                     if r is None:
                         found['not in the index'].append([n, f'{c:04X}', s, ay, pos])
-                    elif (r[1] == 'ayah') != (kind == 'end') or (r[2], r[3]) != (s, ay) or (kind != 'end' and pos not in [x[2] for x in words]):
+                    elif (r[1] == 'ayah') != (kind == 'end') or (r[2], r[3]) != (s, ay) or (kind != 'end' and not words_of(s, ay, pos) & {x[2] for x in words}):
                         found['another word or sign'].append([n, f'{c:04X}', [s, ay, pos, kind], [r[2], r[3], r[4], r[1]]])
             for c in sorted(set(row) - used):
                 found['code of ours that the QCF text does not use'].append([n, f'{c:04X}', row[c][1], *row[c][2:5]])
