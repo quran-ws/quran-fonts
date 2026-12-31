@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEIGHTS = {'Light': 300, 'Normal': 400, 'Bold': 700}
+WEIGHTS = {'Thin': 100, 'ExtraLight': 200, 'Light': 300, 'Normal': 400, 'Bold': 700}
 
 
 def css(m):

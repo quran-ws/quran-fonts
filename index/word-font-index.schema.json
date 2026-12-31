@@ -157,31 +157,6 @@
        ]
       }
      },
-     "v1": {
-      "type": "array",
-      "items": {
-       "type": "object",
-       "required": [
-        "code",
-        "covers"
-       ],
-       "additionalProperties": false,
-       "properties": {
-        "code": {
-         "type": "string",
-         "pattern": "^[0-9A-F]{4}$"
-        },
-        "covers": {
-         "type": "array",
-         "minItems": 2,
-         "items": {
-          "type": "string",
-          "pattern": "^[0-9A-F]{4}$"
-         }
-        }
-       }
-      }
-     },
      "headings": {
       "type": "array",
       "items": {

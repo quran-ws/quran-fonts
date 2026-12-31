@@ -64,10 +64,23 @@ cdn_exists() {
        "$ENDPOINT/$BUCKET/$1")" = 200 ]
 }
 
-# cdn_guard <folder> — refuse to rewrite a version that is already published.
+# cdn_used <folder> — true when any object is under it.
+cdn_used() {
+  local list
+  list=$(curl -fsS --aws-sigv4 "aws:amz:auto:s3" --user "$R2_ACCESS_KEY_ID:$R2_SECRET_ACCESS_KEY" \
+    "$ENDPOINT/$BUCKET?list-type=2&max-keys=1&prefix=$1%2F") || { echo "cannot list $1" >&2; exit 1; }
+  grep -q '<Key>' <<<"$list"
+}
+
+# cdn_guard <folder> [resume] — a version folder is written once. A folder with a manifest is never
+# touched; one that has objects but no manifest (a stopped upload) only with resume = 1.
 cdn_guard() {
   if cdn_exists "$1/manifest.json"; then
     echo "$1 is already published — versions are immutable; cut a new one" >&2
+    return 1
+  fi
+  if [ "${2:-0}" != 1 ] && cdn_used "$1"; then
+    echo "$1 already has files: if an upload of this very release stopped, run again with --resume" >&2
     return 1
   fi
 }

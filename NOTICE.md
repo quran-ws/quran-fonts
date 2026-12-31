@@ -19,7 +19,7 @@ The calligraphy is by Uthman Taha. All rights in the original editions stay with
 
 ## 3. What Quran.ws made: CC BY 4.0, attribution waived in products
 
-The index, the style sheets, the file structure, the drawing of the lighter and bolder weights and the tracing of the 1405H writing. `scripts/` is MIT. Attribution is waived when the material is used inside an application, website, service, tool, research work or product. It is asked for when the fonts themselves are published again as a resource.
+The index, the style sheets, the file structure, the drawing of the Thin, ExtraLight, Light and Bold weights and the tracing of the 1405H writing. `scripts/` is MIT. Attribution is waived when the material is used inside an application, website, service, tool, research work or product. It is asked for when the fonts themselves are published again as a resource.
 
 ## 4. Disclaimer
 
