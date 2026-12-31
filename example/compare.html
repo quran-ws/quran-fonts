@@ -64,6 +64,8 @@
   #legend { display: none; font-size: 14px }
   #legend b:first-child { color: #1f5fd0 } #legend b:last-child { color: #e0442c }
   @media (prefers-color-scheme: dark) { #legend b:first-child { color: #7fb0ff } #legend b:last-child { color: #ff8a70 } }
+  #why { max-width: 760px; margin: 18px auto 0; padding: 12px 18px; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 8px }
+  #why h2 { font-size: 17px; margin: 0 0 4px } #why p { margin: 0 0 8px; font-size: 15px }
   #places { max-width: 620px; margin: 14px auto 0; text-align: start }
   #places summary { cursor: pointer; font-weight: 600; text-align: center; min-height: 40px }
   #places ol { list-style: none; margin: 8px 0 0; padding: 0; max-height: 45vh; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px }
@@ -90,6 +92,7 @@
     #options .bar { flex-wrap: wrap }
     #options .bar > label > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none }
     #say { order: 1 }
+    #why { order: 2 }
     #places { order: 2; width: 100% }
     footer { order: 3 }
     #stage { gap: 6px }
@@ -129,6 +132,12 @@
   <section class="side"><h2></h2><div class="view" tabindex="0"><div class="leaf"><div class="page"><div class="sheet"></div></div></div></div></section>
   <section class="side"><h2></h2><div class="view" tabindex="0"><div class="leaf"><div class="page"><div class="sheet"></div></div></div></div></section>
 </div>
+<section id="why" hidden>
+  <h2 data-t="whyTitle"></h2>
+  <p data-t="why1"></p>
+  <p data-t="why2"></p>
+  <p data-t="why3"></p>
+</section>
 <details id="places">
   <summary></summary>
   <p data-t="placesAbout"></p>
@@ -155,6 +164,10 @@ const TEXT = {
         ours: w => `خط Quran.ws (${w})`, qpc: v => `خط QPC V${v}`, less: 'تصغير', more: 'تكبير', zoom: 'التكبير',
         about: 'النص في الجهتين مبني على رموز الكلمات نفسها، اضغط كلمة لتظهر في الجهتين. أسماء السور والبسملة ليست من المقارنة: اسم السورة مكتوب بخط جهازك، والبسملة مرسومة برموز أول آية في الفاتحة من خط كل جهة.',
         credit: 'خطوط QPC من مجمع الملك فهد لطباعة المصحف الشريف، وتُحمّل وقت العرض من Quran Foundation ‏(verses.quran.foundation) ولا نسخة منها عندنا، ورموز كلماتها وسطورها من api.quran.com. تظهر كل كلمة منها في صندوق مستقل دون تقنين المسافات (kerning).',
+        whyTitle: 'لماذا تبدأ بعض الكلمات في موضع آخر؟',
+        why1: 'الكلمات واحدة في الخطين، والفرق في المسافات بينها. كلمات خط Quran.ws على مسافات المصحف المطبوع، وخط QPC V1 يباعد بين الكلمات أكثر.',
+        why2: 'العرض المحجوز للسطر متساوٍ تقريبًا في الخطين، حتى يبقى تنسيق التطبيق عند تبديل ملف الخط. يترك خط Quran.ws الفراغ الزائد عند طرفي السطر، ويوزّعه خط QPC V1 بين الكلمات، فتنزاح بداية الكلمة.',
+        why3: 'مثال: الصفحة 6، السطر 3. قورن توزيع الحبر على طول السطر بالمصحف المطبوع سنة 1414هـ (1 = تطابق تام): خط Quran.ws ‏0.97، وخط QPC V1 ‏0.18.',
         measured: 'ما قيس من الفروق (بالإنجليزية)',
         options: 'خيارات', warn: 'في هذه الصفحة أسطر يختلف عرضها أكثر من 3%.', use: 'استخدام أسطر طبعة 1441هـ',
         layout: 'السطور', sameLayout: 'واحدة للجهتين (يتغير الخط فقط)', ownLayout: 'كل جهة بسطورها', over: 'ضع إحداهما فوق الأخرى',
@@ -169,6 +182,10 @@ const TEXT = {
         ours: w => `Quran.ws font (${w})`, qpc: v => `QPC V${v} font`, less: 'Zoom out', more: 'Zoom in', zoom: 'Zoom',
         about: 'Both sides are set from the same word codes. Tap a word to light it on both sides. Surah names and basmalah lines are not part of the comparison: the name is in your device’s font, and the basmalah is set with the codes of the first ayah of Al-Fatihah in each side’s own font.',
         credit: 'The QPC fonts are by the King Fahd Glorious Quran Printing Complex, loaded at view time from Quran Foundation (verses.quran.foundation), with no copy of them here; their word codes and lines come from api.quran.com. Each QPC word is in its own box, with kerning off.',
+        whyTitle: 'Why do some words start in another place?',
+        why1: 'The words are the same in both fonts; the spaces between them differ. The Quran.ws font keeps the word spacing of the printed mushaf. QPC V1 sets the words further apart.',
+        why2: 'Both fonts reserve nearly the same width for a line, so an app keeps its layout when the font file is swapped. The Quran.ws font leaves the extra space at the two ends of the line. QPC V1 spreads it between the words, so a word can start a little earlier or later.',
+        why3: 'Example: page 6, line 3. We compared how the ink is spread along the line with the mushaf printed in 1414H (1 = full match): Quran.ws 0.97, QPC V1 0.18.',
         measured: 'The measured differences',
         options: 'Options', warn: 'Some lines of this page are more than 3% off in width.', use: 'Use the lines of the 1441H print',
         layout: 'Lines', sameLayout: 'Same for both (only the font changes)', ownLayout: 'Each side its own', over: 'One over the other',
@@ -419,7 +436,7 @@ function labels() {
   $('#surah').replaceChildren(...NAMES.map(([ar, latin], i) => new Option(`${i + 1}. ${state.lang === 'ar' ? ar : latin}`, i + 1)));
   if (chosen) $('#surah').value = chosen;
   $('#page').value = state.page; $('#pair').value = state.pair; $('#weight').value = state.w; $('#layout').value = state.layout;
-  overlay(); list();
+  overlay(); list(); $('#why').hidden = state.pair !== '1405';
   $('#prev').disabled = state.page === 1; $('#next').disabled = state.page === 604;
 }
 const go = (n, surah = 0) => { n = Math.min(604, Math.max(1, Math.round(n) || state.page)); state.surah = surah; if (n !== state.page) lit = null; state.page = n; state.line = 0; show() };
@@ -464,7 +481,7 @@ $('#surah').addEventListener('change', e => go(surahs.first.get(+e.target.value)
 $('#page').addEventListener('change', e => go(+e.target.value));
 $('#prev').addEventListener('click', () => go(state.page - 1));
 $('#next').addEventListener('click', () => go(state.page + 1));
-$('#pair').addEventListener('change', e => { state.pair = e.target.value; lit = null; state.line = 0; show() });
+$('#pair').addEventListener('change', e => { state.pair = e.target.value; $('#why').hidden = state.pair !== '1405'; lit = null; state.line = 0; show() });
 $('#layout').addEventListener('change', e => { state.layout = e.target.value; state.line = 0; show() });
 $('#use').addEventListener('click', () => { state.layout = 'own'; state.line = 0; show() });
 const fold = () => $('#options').open = !phone.matches;
