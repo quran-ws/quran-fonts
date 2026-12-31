@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "quranws-word-font-index 1.0",
+ "title": "word-font-index 1.0",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -22,7 +22,7 @@
    "type": "string"
   },
   "format": {
-   "const": "quranws-word-font-index"
+   "const": "word-font-index"
   },
   "format_version": {
    "const": "1.0"
@@ -70,8 +70,7 @@
     "number",
     "line",
     "text",
-    "drawn",
-    "joined"
+    "drawn"
    ]
   },
   "pages": {
@@ -96,8 +95,8 @@
       "type": "array",
       "items": {
        "type": "array",
-       "minItems": 10,
-       "maxItems": 10,
+       "minItems": 9,
+       "maxItems": 9,
        "prefixItems": [
         {
          "type": "string",
@@ -106,7 +105,6 @@
         {
          "enum": [
           "word",
-          "half",
           "sign",
           "rub",
           "sajdah",
@@ -144,15 +142,6 @@
         },
         {
          "type": "boolean"
-        },
-        {
-         "type": [
-          "array",
-          "null"
-         ],
-         "items": {
-          "type": "string"
-         }
         }
        ]
       }
@@ -185,9 +174,39 @@
         }
        }
       }
+     },
+     "qpc_only": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "codes",
+        "same_as"
+       ],
+       "properties": {
+        "codes": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "string",
+          "pattern": "^[0-9A-F]{4}$"
+         }
+        },
+        "same_as": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "string",
+          "pattern": "^[0-9A-F]{4}$"
+         }
+        }
+       }
+      }
      }
     }
    }
   }
- }
+ },
+ "description": "The index of the word fonts by Quran.ws, https://quran.ws"
 }

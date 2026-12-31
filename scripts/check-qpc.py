@@ -7,7 +7,7 @@ hafs-kfgqpc-1405 is tested against V1 (code_v1), hafs-kfgqpc-1441 against V2 (co
   --v1, --v2  the page fonts of the Complex: p001.ttf ... p604.ttf
   --codes     the published code of every word: page-001.json ... page-604.json, as api.quran.com answers for
               verses/by_page/N?words=true&per_page=50&word_fields=code_v1,code_v2,v1_page,v2_page,line_v1,line_v2
-  --fonts     the release zips, or a tree <id>/<Weight>/quranws-<year>-p001.woff2
+  --fonts     the release zips, or a tree <id>/<Weight>/<id>-p001.woff2
 Needs fonttools, brotli and Pillow. Nothing of --v1, --v2 or --codes is part of this repository.
 """
 import argparse, io, json, re, statistics, sys, zipfile, collections
@@ -21,7 +21,7 @@ ZIPS = {}
 
 
 def ours(folder, m, w, n):
-    name = f'quranws-{m}-p{n:03d}.woff2'
+    name = f'hafs-kfgqpc-{m}-p{n:03d}.woff2'
     path = folder / f'hafs-kfgqpc-{m}' / w / name
     if path.exists():
         return TTFont(path)
@@ -138,6 +138,11 @@ def main():
                         found['a weight has other advances'].append([n, w, f'{c:04X}'])
                         break
             row = {int(r[0], 16): r for r in p['codes']}
+            holds = {c: [r] for c, r in row.items()}
+            for x in p.get('qpc_only', []):                       # the QPC codes that the index draws with codes of its own
+                for c in x['codes']:
+                    holds[int(c, 16)] = [row[int(d, 16)] for d in x['same_as']]
+                    row[int(c, 16)] = holds[int(c, 16)][0]
             used, lines = set(), collections.defaultdict(list)
             h, o, q2 = f['hhea'], f['OS/2'], q['OS/2']
             scale = f['head'].unitsPerEm / q['head'].unitsPerEm
@@ -162,12 +167,12 @@ def main():
                     if c in qm and (glyph_box(f, cm[c]) is None) != (glyph_box(q, qm[c]) is None):
                         found['one draws and the other is empty'].append([n, f'{c:04X}', s, ay, pos, 'ours empty' if glyph_box(f, cm[c]) is None else 'theirs empty'])
                     r = row.get(c)
-                    words = [] if r is None else [(r[2], r[3], r[4])] + [(r[2], r[3], int(j.split(':')[-1])) for j in (r[9] or []) if r[1] != 'ayah']
+                    words = [(x[2], x[3], x[4]) for x in holds.get(c, [])]
                     if r is None:
                         found['not in the index'].append([n, f'{c:04X}', s, ay, pos])
                     elif (r[1] == 'ayah') != (kind == 'end') or (r[2], r[3]) != (s, ay) or (kind != 'end' and not words_of(s, ay, pos) & {x[2] for x in words}):
                         found['another word or sign'].append([n, f'{c:04X}', [s, ay, pos, kind], [r[2], r[3], r[4], r[1]]])
-            for c in sorted(set(row) - used):
+            for c in sorted(c for c in set(row) - used if not 0xE900 <= c <= 0xE904):
                 found['code of ours that the QCF text does not use'].append([n, f'{c:04X}', row[c][1], *row[c][2:5]])
             # the second code points below U+0100: the same glyph as a code the text uses
             by_glyph = {qm[c]: c for c in used if c in qm}

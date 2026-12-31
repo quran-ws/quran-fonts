@@ -15,6 +15,7 @@ for arg in "$@"; do
   esac
 done
 
+[ -f "docs/releases/$VERSION.md" ] || { echo "no release notes: docs/releases/$VERSION.md" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "the tree has changes that are not committed" >&2; exit 1; }
 python3 scripts/check.py --fonts dist
 ASSETS=(dist/hafs-kfgqpc-{1405,1441}{,-thin,-extralight,-light,-bold}-{woff2,ttf}.zip dist/SHA256SUMS)
@@ -25,4 +26,4 @@ ls -l "${ASSETS[@]}"
 ! gh release view "$VERSION" --repo quran-ws/quran-fonts >/dev/null 2>&1 || { echo "$VERSION is already released: cut a new one" >&2; exit 1; }
 
 gh release create "$VERSION" "${ASSETS[@]}" --repo quran-ws/quran-fonts --title "$VERSION" \
-  --notes "QuranWS 1405 and QuranWS 1441 word fonts, weights Thin, ExtraLight, Light, Normal and Bold, 604 pages each. Terms: NOTICE.md."
+  --notes-file "docs/releases/$VERSION.md"

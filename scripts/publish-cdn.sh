@@ -6,7 +6,7 @@
 #   scripts/publish-cdn.sh v1.0.0 --from=dist      # take the zips from a folder instead of the release
 #   scripts/publish-cdn.sh v1.0.0 --resume         # finish an upload that stopped before its manifest
 #
-#   fonts/quranws/v1.0.0/hafs-kfgqpc-1441/Normal/quranws-1441-p001.woff2
+#   fonts/quranws/v1.0.0/hafs-kfgqpc-1441/Normal/hafs-kfgqpc-1441-p001.woff2
 #   fonts/quranws/v1.0.0/css/hafs-kfgqpc-1441.css
 #   fonts/quranws/v1.0.0/index/hafs-kfgqpc-1441.json
 #

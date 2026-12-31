@@ -12,8 +12,8 @@ The text of the Holy Quran is the revealed Word of Allah. It is not subject to c
 
 | family | source |
 |---|---|
-| `hafs-kfgqpc-1441` (`QuranWS 1441`) | the Adobe Illustrator master files of Mushaf al-Madinah 1441H, published by the Complex. See [docs/PROVENANCE.md](docs/PROVENANCE.md). |
-| `hafs-kfgqpc-1405` (`QuranWS 1405`) | the writing approved in 1405H, traced by Quran.ws from a paper copy printed by the Complex in 1414H. |
+| `hafs-kfgqpc-1441` | the Adobe Illustrator master files of Mushaf al-Madinah 1441H, published by the Complex. See [docs/PROVENANCE.md](docs/PROVENANCE.md). |
+| `hafs-kfgqpc-1405` | the writing approved in 1405H, traced by Quran.ws from a paper copy printed by the Complex in 1414H. |
 
 The calligraphy is by Uthman Taha. All rights in the original editions stay with the King Fahd Glorious Quran Printing Complex. The Complex's usage rights are reproduced in full, in Arabic and English, in [LICENSE](LICENSE). The one restriction it states concerns printed mushafs in Saudi Arabia: printing them inside the Kingdom anywhere other than the Complex, and importing them for commercial sale.
 

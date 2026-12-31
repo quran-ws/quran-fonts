@@ -7,10 +7,11 @@ WEIGHTS = {'Thin': 100, 'ExtraLight': 200, 'Light': 300, 'Normal': 400, 'Bold': 
 
 
 def css(m):
-    out = [f'/* QuranWS {m}, by Quran.ws (https://quran.ws). One family for each page: "QuranWS {m} P001" to "QuranWS {m} P604". */']
+    out = [f'/* Fonts by Quran.ws (https://quran.ws). One family for each page: "hafs-kfgqpc-{m}-p001" to "hafs-kfgqpc-{m}-p604", the name of the file without its extension. */']
     for n in range(1, 605):
         for w, v in WEIGHTS.items():
-            out.append(f'@font-face{{font-family:"QuranWS {m} P{n:03d}";font-weight:{v};font-display:block;src:url("../hafs-kfgqpc-{m}/{w}/quranws-{m}-p{n:03d}.woff2") format("woff2")}}')
+            name = f'hafs-kfgqpc-{m}-p{n:03d}'
+            out.append(f'@font-face{{font-family:"{name}";font-weight:{v};font-display:block;src:url("../hafs-kfgqpc-{m}/{w}/{name}.woff2") format("woff2")}}')
     return '\n'.join(out) + '\n'
 
 

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.quran.ws/fonts/quranws/v1.0.0/index/word-font-layout.schema.json",
+  "title": "Line positions of the Quran.ws word fonts",
+  "description": "The font size of every page and the right edge and baseline of every printed line, as shares of the page width. By Quran.ws, https://quran.ws",
+  "type": "object",
+  "required": ["format", "format_version", "author", "url", "identifier", "mushaf", "unit", "page_height", "line_fields", "heading_fields", "pages"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "format": {"const": "word-font-layout"},
+    "format_version": {"const": "1.0"},
+    "author": {"const": "Quran.ws"},
+    "url": {"const": "https://quran.ws"},
+    "identifier": {"type": "string"},
+    "mushaf": {"enum": ["hafs-kfgqpc-1405", "hafs-kfgqpc-1441"]},
+    "unit": {"const": "share of the page width"},
+    "page_height": {"type": "number", "description": "The height of the page, as a share of its width."},
+    "line_fields": {"const": ["line", "right", "baseline"]},
+    "heading_fields": {"const": ["line", "kind", "surah", "left", "top", "width", "height"]},
+    "pages": {
+      "type": "array", "minItems": 604, "maxItems": 604,
+      "items": {
+        "type": "object",
+        "required": ["page", "font_size", "lines", "headings"],
+        "properties": {
+          "page": {"type": "integer", "minimum": 1, "maximum": 604},
+          "font_size": {"type": "number", "exclusiveMinimum": 0, "description": "The font size of the page, as a share of the page width."},
+          "lines": {"type": "array", "items": {"type": "array", "description": "line number, right edge (where the first word of the line starts), baseline (from the top of the page)", "prefixItems": [{"type": "integer"}, {"type": "number"}, {"type": "number"}], "items": false, "minItems": 3}},
+          "dy": {"type": "object", "description": "1405 only: ayah markers that the print sets higher or lower than the glyph does. Code (hex) to the shift down, as a share of the page width. A marker not listed needs none.", "additionalProperties": {"type": "number"}},
+          "headings": {"type": "array", "items": {"type": "array", "description": "the box of a surah name or basmalah, which is not in the fonts", "prefixItems": [{"type": "integer"}, {"enum": ["surah-name", "basmalah"]}, {"type": "integer"}, {"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}], "items": false, "minItems": 7}}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

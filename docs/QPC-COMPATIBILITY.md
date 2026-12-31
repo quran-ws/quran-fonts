@@ -11,7 +11,7 @@ These fonts are not made, reviewed or endorsed by the Complex.
 
 To set a page so that it matches the print: [LAYOUT.md](LAYOUT.md).
 
-The font files of the Complex do not name the year of their print. [Quranic Universal Library](https://qul.tarteel.ai/resources/mushaf-layout) gives V1 as the 1405H print, V2 as the 1421H print and V4 as the 1441H print. `QuranWS 1441` draws the 1441H print with the codes of V2: the pages are those of V2, some line breaks are not (below).
+The font files of the Complex do not name the year of their print. [Quranic Universal Library](https://qul.tarteel.ai/resources/mushaf-layout) gives V1 as the 1405H print, V2 as the 1421H print and V4 as the 1441H print. `hafs-kfgqpc-1441` draws the 1441H print with the codes of V2: the pages are those of V2, some line breaks are not (below).
 
 ## Change the font file
 
@@ -20,10 +20,14 @@ The font files of the Complex do not name the year of their print. [Quranic Univ
 @font-face { font-family: "p003"; src: url("QCF/p003.woff2"); }
 
 /* after */
-@font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1405/Normal/quranws-1405-p003.woff2"); }
+@font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1405/Normal/hafs-kfgqpc-1405-p003.woff2"); }
 ```
 
-For V2 text use `hafs-kfgqpc-1441` and `quranws-1441-p003.woff2`. Keep your own family names: the name inside the file does not matter to `@font-face`. A working example: [example/swap.html](../example/swap.html).
+For V2 text use `hafs-kfgqpc-1441` and `hafs-kfgqpc-1441-p003.woff2`. Keep your own family names: the name inside the file does not matter to `@font-face`. A working example: [example/swap.html](../example/swap.html).
+
+## One code for each word
+
+The fonts keep every QPC code, so QPC text draws as before. They also add a few codes, from `E900`, where a QPC code holds two words of quran-text or two QPC codes hold one (13:37, 15:7, 72:16). A page set from `index/` uses the added codes; a page set from QPC text uses the old ones; both draw the same. See [INDEX.md](INDEX.md).
 
 ## What we measured
 

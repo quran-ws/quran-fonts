@@ -2,6 +2,8 @@
 
 The fonts hold the spacing of the print: put the codes of a line one after another and the words stand where the print has them. This is the same method as with the QCF (QPC) page fonts.
 
+There are two ways. The simple rule below is good for most uses. To match the print exactly, use the positions of [each line](#exact-lines).
+
 ## The rule
 
 1. One block for each printed line. `index/` gives the line of each code.
@@ -26,9 +28,9 @@ The fonts hold the spacing of the print: put the codes of a line one after anoth
 <!doctype html>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1441/Normal/quranws-1441-p003.woff2"); }
-  .page { --w: min(100vw, 600px); width: var(--w); font-family: "p003"; font-size: calc(var(--w) / 16.5); }
-  .line { height: 1.714em; line-height: 1.714em; white-space: nowrap; text-align: center; direction: rtl; }
+  @font-face { font-family: "hafs-kfgqpc-1441-p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1441/Normal/hafs-kfgqpc-1441-p003.woff2"); }
+  .page { --w: min(100vw, 600px); width: var(--w); font-family: "hafs-kfgqpc-1441-p003"; font-size: calc(var(--w) / 16.5); }
+  .line { height: 1.714em; line-height: 1.714em; white-space: nowrap; text-align: center; direction: rtl; unicode-bidi: bidi-override; }
 </style>
 <div class="page">
   <div class="line">&#xFC41;&#xFC42;&#xFC43;&#xFC44;&#xFC45;&#xFC46;&#xFC47;&#xFC48;&#xFC49;</div>
@@ -36,9 +38,63 @@ The fonts hold the spacing of the print: put the codes of a line one after anoth
 </div>
 ```
 
+`unicode-bidi: bidi-override` is needed: the codes that Quran.ws added (U+E900 to U+E904) are private-use characters, which a browser would otherwise set from left to right, so two of them in a row would change places. QPC text is not affected.
+
 For 1405 use its font, `/ 15.4` and `1.5em`. You can put each code in its own `<span>` (to colour or select a word), but write the spans with no white space between them.
 
 A full page from `index/`: [`example/`](../example/index.html).
+
+## Exact lines
+
+In the print, the lines of 1405 do not stand on an even grid, a few short lines are off the centre, and the font size that fits the page box changes from page to page. `index/hafs-kfgqpc-<year>-layout.json` gives what the simple rule leaves out:
+
+```json
+{"page": 3, "font_size": 0.064819,
+ "lines": [[1, 0.966186, 0.128913], ...],
+ "headings": [[1, "surah-name", 2, 0.18, 0.02, 0.64, 0.07], ...]}
+```
+
+All numbers are shares of the page width. The page is 1 wide and `page_height` (1.594203) high.
+
+- `font_size`: the size for this page.
+- `lines`: line number, right edge of the line, baseline.
+- `dy` (1405 only, and only where needed): ayah marker code to the distance, downwards, at which the print sets that marker from where the glyph puts it. Shift the marker by it.
+- `headings`: line, `surah-name` or `basmalah`, surah, then left, top, width and height of its box in the print. They are not in the fonts: draw your own in the box.
+
+Set this way, the centre of every word is within 0.13% of the page width of its place in the published vector page (all 604 pages of both, compared by the box of each word). In 1405 the glyph of an ayah marker stands at one height above the baseline and the print varies it, by up to 0.6% of the page width: apply `dy` to match the print.
+
+SVG places text by its baseline, so the result does not depend on how a platform reads the vertical metrics:
+
+```html
+<svg id="page" viewBox="0 0 1000 1594.203" style="width: 100%"></svg>
+<script>
+const base = "https://cdn.quran.ws/fonts/quranws/v1.0.0/", id = "hafs-kfgqpc-1441", n = 3;
+const family = `${id}-p${String(n).padStart(3, "0")}`;
+Promise.all(["", "-layout"].map(k => fetch(`${base}index/${id}${k}.json`).then(r => r.json()))).then(([index, layout]) => {
+  const page = index.pages[n - 1], at = layout.pages[n - 1], svg = document.getElementById("page");
+  for (const [line, right, baseline] of at.lines) {
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", right * 1000);
+    t.setAttribute("y", baseline * 1000);
+    t.setAttribute("direction", "rtl");
+    t.setAttribute("unicode-bidi", "bidi-override");
+    t.setAttribute("font-family", family);
+    t.setAttribute("font-size", at.font_size * 1000);
+    let shift = 0;
+    for (const r of page.codes.filter(r => r[6] === line)) {      // one tspan a code; dy places an ayah marker (1405)
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "tspan"), dy = ((at.dy || {})[r[0]] || 0) * 1000;
+      s.setAttribute("dy", dy - shift);
+      s.textContent = String.fromCodePoint(parseInt(r[0], 16));
+      shift = dy;
+      t.appendChild(s);
+    }
+    svg.appendChild(t);
+  }
+});
+</script>
+```
+
+The page needs the style sheet `css/hafs-kfgqpc-1441.css`, which declares the families. A working page: [`example/exact.html`](../example/exact.html).
 
 ## Surah names and basmalahs
 
