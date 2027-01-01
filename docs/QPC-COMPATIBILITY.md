@@ -23,7 +23,7 @@ The font files of the Complex do not name the year of their print. [Quranic Univ
 @font-face { font-family: "p003"; src: url("QCF/p003.woff2"); }
 
 /* after */
-@font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1405/Normal/hafs-kfgqpc-1405-p003.woff2"); }
+@font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.1/hafs-kfgqpc-1405/Normal/hafs-kfgqpc-1405-p003.woff2"); }
 ```
 
 For V2 text use `hafs-kfgqpc-1441` and `hafs-kfgqpc-1441-p003.woff2`, and take the line numbers as [Lines](#lines) says. Keep your own family names: the name inside the file does not matter to `@font-face`. A working example: [example/swap.html](../example/swap.html).

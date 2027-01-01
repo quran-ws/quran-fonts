@@ -27,7 +27,7 @@ Each has 604 pages in five weights: Thin (100), ExtraLight (200), Light (300), N
 /* before */
 @font-face { font-family: "p003"; src: url("QCF/p003.woff2"); }
 /* after */
-@font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1405/Normal/hafs-kfgqpc-1405-p003.woff2"); }
+@font-face { font-family: "p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.1/hafs-kfgqpc-1405/Normal/hafs-kfgqpc-1405-p003.woff2"); }
 ```
 
 Tested on all 604 pages with `code_v1` on `line_v1`: no line is more than 3 % wider or narrower than in V1. Three words are on another line in the 1405H print, and those lines are up to 1.1 % wider than the page.
@@ -64,15 +64,15 @@ The fonts are the assets of the [releases](https://github.com/quran-ws/quran-fon
 The CDN serves the woff2 files under immutable versioned folders:
 
 ```
-https://cdn.quran.ws/fonts/quranws/v1.0.0/<id>/<Weight>/<id>-p001.woff2
-https://cdn.quran.ws/fonts/quranws/v1.0.0/css/<id>.css
-https://cdn.quran.ws/fonts/quranws/v1.0.0/index/<id>.json
+https://cdn.quran.ws/fonts/quranws/v1.0.1/<id>/<Weight>/<id>-p001.woff2
+https://cdn.quran.ws/fonts/quranws/v1.0.1/css/<id>.css
+https://cdn.quran.ws/fonts/quranws/v1.0.1/index/<id>.json
 ```
 
 ## Use
 
 ```html
-<link rel="stylesheet" href="https://cdn.quran.ws/fonts/quranws/v1.0.0/css/hafs-kfgqpc-1441.css">
+<link rel="stylesheet" href="https://cdn.quran.ws/fonts/quranws/v1.0.1/css/hafs-kfgqpc-1441.css">
 <div dir="rtl" style="unicode-bidi: bidi-override; font-family: 'hafs-kfgqpc-1441-p003'">&#xFC41;&#xFC42;&#xFC43;</div>
 ```
 
