@@ -152,7 +152,7 @@
 
 <script>
 // ?base= where the index and the Quran.ws fonts are (default: the CDN). The view is kept after #.
-const BASE = new URLSearchParams(location.search).get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.0/';
+const BASE = new URLSearchParams(location.search).get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.1/';
 const QPC_FONT = (v, n) => `https://verses.quran.foundation/fonts/quran/hafs/v${v}/woff2/p${n}.woff2`;
 const QPC_WORDS = n => `https://api.quran.com/api/v4/verses/by_page/${n}?words=true&per_page=50&word_fields=code_v1,code_v2,v1_page,v2_page,line_v1,line_v2`;
 const WEIGHT = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Normal', 700: 'Bold' };

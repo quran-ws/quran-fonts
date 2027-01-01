@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIMIT = 0.03
 QCF = 'https://verses.quran.foundation/fonts/quran/hafs/v{v}/woff2/p{n}.woff2'
 WORDS = 'https://api.quran.com/api/v4/verses/by_page/{n}?words=true&per_page=50&word_fields=code_v1,code_v2,v1_page,v2_page,line_v1,line_v2'
-CDN = 'https://cdn.quran.ws/fonts/quranws/v1.0.0/'
+CDN = 'https://cdn.quran.ws/fonts/quranws/v1.0.1/'
 
 
 def fetched(url, path):

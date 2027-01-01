@@ -11,6 +11,7 @@ import lines
 ROOT = Path(__file__).resolve().parent.parent
 FAULTS = []
 SITE = 'https://quran.ws'
+VERSIONS = {'1405': ('1.0.1', '1.001'), '1441': ('1.0.0', '1.000')}     # the fonts of a mushaf carry the version in which their glyphs last changed
 
 
 def fail(*what):
@@ -119,7 +120,7 @@ def one(z, name, kind, m, w, klass, I, advances, seen):
         style = 'Bold' if w == 'Bold' else 'Regular'
         name_of = f['name'].getDebugName
         got = {i: name_of(i) for i in (1, 2, 3, 4, 5, 6, 8, 11, 12, 16, 17)}
-        right = {1: legacy, 2: style, 3: f'Quran.ws;{script};1.0.0', 4: full, 5: 'Version 1.000; Quran.ws', 6: script, 8: 'Quran.ws', 11: SITE, 12: SITE,
+        right = {1: legacy, 2: style, 3: f'Quran.ws;{script};{VERSIONS[str(m)][0]}', 4: full, 5: f'Version {VERSIONS[str(m)][1]}; Quran.ws', 6: script, 8: 'Quran.ws', 11: SITE, 12: SITE,
                  16: family, 17: 'Regular' if w == 'Normal' else w}
         if got != right or len(legacy) > 31:
             fail(name, n, 'names', {i: v for i, v in got.items() if v != right[i]})

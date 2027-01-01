@@ -28,7 +28,7 @@ There are two ways. The simple rule below is good for most uses. To match the pr
 <!doctype html>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: "hafs-kfgqpc-1441-p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.0/hafs-kfgqpc-1441/Normal/hafs-kfgqpc-1441-p003.woff2"); }
+  @font-face { font-family: "hafs-kfgqpc-1441-p003"; src: url("https://cdn.quran.ws/fonts/quranws/v1.0.1/hafs-kfgqpc-1441/Normal/hafs-kfgqpc-1441-p003.woff2"); }
   .page { --w: min(100vw, 600px); width: var(--w); font-family: "hafs-kfgqpc-1441-p003"; font-size: calc(var(--w) / 16.5); }
   .line { height: 1.714em; line-height: 1.714em; white-space: nowrap; text-align: center; direction: rtl; unicode-bidi: bidi-override; }
 </style>
@@ -61,14 +61,14 @@ All numbers are shares of the page width. The page is 1 wide and `page_height` (
 - `dy` (1405 only, and only where needed): ayah marker code to the distance, downwards, at which the print sets that marker from where the glyph puts it. Shift the marker by it.
 - `headings`: line, `surah-name` or `basmalah`, surah, then left, top, width and height of its box in the print. They are not in the fonts: draw your own in the box.
 
-Set this way, the centre of every word is within 0.13% of the page width of its place in the published vector page (all 604 pages of both, compared by the box of each word). In 1405 the glyph of an ayah marker stands at one height above the baseline and the print varies it, by up to 0.6% of the page width: apply `dy` to match the print.
+Set this way, the centre of every word is within 0.13% of the page width of its place in the published vector page (all 604 pages of both, compared by the box of each word). In 1405 the glyph of an ayah marker stands at one height above the baseline and the print varies it, by up to 0.9% of the page width: apply `dy` to match the print. Use the layout file and the fonts of the same version: `dy` is measured from where the glyph of that version puts the marker.
 
 SVG places text by its baseline, so the result does not depend on how a platform reads the vertical metrics:
 
 ```html
 <svg id="page" viewBox="0 0 1000 1594.203" style="width: 100%"></svg>
 <script>
-const base = "https://cdn.quran.ws/fonts/quranws/v1.0.0/", id = "hafs-kfgqpc-1441", n = 3;
+const base = "https://cdn.quran.ws/fonts/quranws/v1.0.1/", id = "hafs-kfgqpc-1441", n = 3;
 const family = `${id}-p${String(n).padStart(3, "0")}`;
 Promise.all(["", "-layout"].map(k => fetch(`${base}index/${id}${k}.json`).then(r => r.json()))).then(([index, layout]) => {
   const page = index.pages[n - 1], at = layout.pages[n - 1], svg = document.getElementById("page");

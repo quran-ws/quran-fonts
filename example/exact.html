@@ -12,9 +12,9 @@
 <svg id="page" viewBox="0 0 1000 1594.203"></svg>
 <p dir="ltr">Fonts by Quran.ws, <a href="https://quran.ws">https://quran.ws</a></p>
 <script>
-// docs/LAYOUT.md, "Exact lines". ?m=1405&n=48&w=700&base=../dist/cdn/v1.0.0/src/
+// docs/LAYOUT.md, "Exact lines". ?m=1405&n=48&w=700&base=../dist/cdn/v1.0.1/src/
 const asked = new URLSearchParams(location.search);
-const base = asked.get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.0/';
+const base = asked.get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.1/';
 const id = `hafs-kfgqpc-${asked.get('m') || '1441'}`, n = +(asked.get('n') || 3), family = `${id}-p${String(n).padStart(3, '0')}`;
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${base}css/${id}.css">`);
 const svg = document.getElementById('page');

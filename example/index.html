@@ -18,8 +18,8 @@
 <p dir="ltr">Fonts by Quran.ws, <a href="https://quran.ws">https://quran.ws</a></p>
 <script>
 // The one setting: where css/, index/ and the font folders are. The CDN, or a local copy of the same tree
-// (scripts/publish-cdn.sh v1.0.0 --from=dist --stage-only builds one in dist/cdn/v1.0.0/src/; open with ?base=../dist/cdn/v1.0.0/src/).
-const BASE = new URLSearchParams(location.search).get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.0/';
+// (scripts/publish-cdn.sh v1.0.1 --from=dist --stage-only builds one in dist/cdn/v1.0.1/src/; open with ?base=../dist/cdn/v1.0.1/src/).
+const BASE = new URLSearchParams(location.search).get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.1/';
 for (const m of ['1405', '1441']) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${BASE}css/hafs-kfgqpc-${m}.css">`);
 const form = document.getElementById('choose'), page = document.getElementById('page'), indexes = {};
 async function show() {
