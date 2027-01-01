@@ -5,6 +5,8 @@ Each mushaf of this repository takes the place of one set of page fonts of the K
 - **In place of V1** you change the font file only.
 - **In place of V2** you change the font file and take the line numbers of the 1441H print ([Lines](#lines)).
 
+[See both fonts side by side](https://quran-ws.github.io/quran-fonts/example/compare.html).
+
 | fonts here | replace | your text |
 |---|---|---|
 | `hafs-kfgqpc-1405` | QCF V1 | `code_v1` |

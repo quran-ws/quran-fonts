@@ -4,6 +4,8 @@
 
 > **رموزها رموز خطوط صفحات QPC (QCF) الإصدارين V1 وV2، ورسمها أوضح. بدل V1 تغيّر ملف الخط وحده، وبدل V2 تغيّر ملف الخط وتأخذ أرقام أسطر مصحف 1441هـ.**
 
+[See both fonts side by side](https://quran-ws.github.io/quran-fonts/example/compare.html) · [اعرض الخطين جنبًا إلى جنب](https://quran-ws.github.io/quran-fonts/example/compare.html#lang=ar)
+
 Word fonts of the Madinah Mushaf, Hafs from Asim, by [Quran.ws](https://quran.ws): one font file for each of the 604 pages, one character for each word, so a page shows exactly the printed words.
 
 > خطوط كلمات لمصحف المدينة برواية حفص عن عاصم: خطٌّ لكل صفحة، ورمزٌ لكل كلمة، وتحل محل خطوط QCF بالرموز نفسها.
@@ -18,6 +20,8 @@ Word fonts of the Madinah Mushaf, Hafs from Asim, by [Quran.ws](https://quran.ws
 Each has 604 pages in five weights: Thin (100), ExtraLight (200), Light (300), Normal (400), Bold (700). In lighter weights, dots and hamzas that touch in Normal may stand apart.
 
 ![The same words enlarged: hafs-kfgqpc-1405 beside QPC V1, hafs-kfgqpc-1441 beside QPC V2](docs/qpc-comparison.png)
+
+[Compare any page](https://quran-ws.github.io/quran-fonts/example/compare.html) · [قارن أي صفحة](https://quran-ws.github.io/quran-fonts/example/compare.html#lang=ar)
 
 ## Replace the QPC (QCF) fonts
 

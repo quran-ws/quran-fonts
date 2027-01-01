@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Quran.ws, https://quran.ws">
+<title>خطوط Quran.ws وخطوط QPC جنبًا إلى جنب</title>
+<style>
+  :root { --desk: #e9ede8; --ink: #1d2420; --soft: #5c675f; --card: #fff; --line: #cbd2cc; --link: #0b5c60;
+          --leaf: #fff; --under: color-mix(in srgb, var(--leaf) 82%, #a98c50); --edge: color-mix(in srgb, var(--leaf) 45%, #6f6a5c) }
+  @media (prefers-color-scheme: dark) { :root { --desk: #07140f; --ink: #e8ece8; --soft: #9caaa1; --card: #12231c; --line: #2c4036; --link: #7fc7c2;
+          --under: color-mix(in srgb, var(--leaf) 68%, #4a3f29); --edge: color-mix(in srgb, var(--leaf) 30%, #2b2a26) } }
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 12px 16px 24px; background: var(--desk); color: var(--ink); font: 16px/1.6 system-ui, "Noto Naskh Arabic", sans-serif; text-align: center }
+  h1 { font-size: clamp(19px, 2.2vw, 26px); margin: 0 0 8px; font-weight: 600 }
+  a { color: var(--link) }
+  .bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px }
+  .bar label { display: flex; align-items: center; gap: 6px; font-size: 15px }
+  button, select, input { font: inherit; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; min-height: 40px; padding: 4px 10px }
+  button { cursor: pointer; min-width: 40px }
+  input[type=number] { width: 80px }
+  input[type=range] { width: 130px; padding: 0 }
+  .group { display: flex; align-items: center; gap: 6px }
+  #say { margin: 8px auto 0; font-size: 15px; color: var(--soft); min-height: 1.6em; max-width: 900px }
+  #stage { display: flex; justify-content: center; align-items: flex-start; gap: 16px; margin-top: 6px }
+  .side h2 { font-size: 16px; font-weight: 600; margin: 0 0 4px }
+  .view { overflow: auto; direction: ltr; padding: 0 0 14px; scrollbar-width: thin }
+  .leaf { position: relative; background: var(--leaf); color: #111; container-type: inline-size; direction: rtl; margin: 0 auto;
+          box-shadow: 1px 1px 0 var(--under), 2px 2px 0 var(--edge), 3px 3px 0 var(--under), 4px 4px 0 var(--edge), 0 14px 22px -12px rgba(0,0,0,.4) }
+  .leaf::after { content: ""; position: absolute; inset: 0; pointer-events: none }
+  .leaf.even::after { background: linear-gradient(to left, rgba(80,58,24,.2), rgba(80,58,24,.07) 1.6%, transparent 4%) }
+  .leaf.odd::after { background: linear-gradient(to right, rgba(80,58,24,.16), rgba(80,58,24,.05) 1.6%, transparent 3.6%) }
+  .page { position: absolute; left: 4.545%; top: 2.95%; width: 90.91%; container-type: inline-size; transition: opacity .16s }
+  .loading .page { opacity: 0 }
+  .sheet { position: relative; width: 100cqw; height: 159.4203cqw }
+  /* one box a line, its baseline 2em below its top; one box a word, so that a font's kerning cannot act between words */
+  .ln { position: absolute; left: -10cqw; width: 120cqw; line-height: 0; white-space: nowrap; text-align: center; direction: rtl; unicode-bidi: bidi-override;
+        font-kerning: none; font-feature-settings: "kern" 0; font-variant-ligatures: none }
+  .ln i { display: inline-block; height: 2em; width: 0; vertical-align: baseline }
+  .w { display: inline-block; position: relative; line-height: 0; cursor: pointer; isolation: isolate; unicode-bidi: bidi-override; white-space: pre; vertical-align: baseline }
+  .w span { position: relative; display: inline; -webkit-user-select: none; user-select: none }
+  .w::before { content: ""; position: absolute; left: 0; right: 0; top: -.62em; height: 1.35em; z-index: -1; border-radius: .1em }
+  .w.lit::before { background: rgba(232, 178, 40, .42) }
+  .name { position: absolute; display: flex; align-items: center; justify-content: center; border: .2cqw solid #8a7a52; outline: .15cqw solid #8a7a52; outline-offset: .5cqw;
+          border-radius: 1cqw; font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif; font-size: 3.6cqw; line-height: 1; color: #43391f; white-space: nowrap }
+  .bsm { position: absolute; display: flex; align-items: center; justify-content: center; line-height: 1; white-space: nowrap; unicode-bidi: bidi-override; direction: rtl; font-kerning: none }
+  .bsm span { display: inline-block }
+  .gone { position: absolute; inset: 40% 8% auto; font-size: max(14px, 3cqw); color: #7a2e1d; direction: inherit }
+  #warn { margin: 0 auto 8px; font-size: 15px; color: #7a4b00 }
+  #warn button { min-height: 32px; padding: 2px 10px; font-size: 14px; color: var(--link); border-color: var(--link) }
+  @media (prefers-color-scheme: dark) { #warn { color: #f0c478 } }
+  #row2 { margin-top: 8px }
+  #options > summary { display: none }
+  .ln.mark::before { content: ""; position: absolute; left: 8cqw; right: 8cqw; bottom: -.55em; height: 1.45em; background: rgba(120,170,235,.22); z-index: -1 }
+  /* one over the other: Quran.ws in blue, QPC in red, on one leaf; where they agree the colours make a dark one */
+  #stage.over { display: grid; justify-content: center }
+  .over .side { grid-area: 1 / 1 }
+  .over .side h2 { display: none }
+  .over .side:first-child .leaf { color: #1f5fd0 }
+  .over .side:last-child { mix-blend-mode: multiply }
+  .over .side:last-child .leaf { color: #e0442c; box-shadow: none }
+  .over .side:last-child .name { color: transparent; border-color: transparent; outline-color: transparent }
+  .over .leaf::after { display: none }
+  .over ~ footer #legend, #legend.on { display: block }
+  #legend { display: none; font-size: 14px }
+  #legend b:first-child { color: #1f5fd0 } #legend b:last-child { color: #e0442c }
+  @media (prefers-color-scheme: dark) { #legend b:first-child { color: #7fb0ff } #legend b:last-child { color: #ff8a70 } }
+  #why { max-width: 760px; margin: 18px auto 0; padding: 12px 18px; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 8px }
+  #why h2 { font-size: 17px; margin: 0 0 4px } #why p { margin: 0 0 8px; font-size: 15px }
+  #places { max-width: 620px; margin: 14px auto 0; text-align: start }
+  #places summary { cursor: pointer; font-weight: 600; text-align: center; min-height: 40px }
+  #places ol { list-style: none; margin: 8px 0 0; padding: 0; max-height: 45vh; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px }
+  #places li button { width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; text-align: start }
+  #places li button[aria-current=true] { background: color-mix(in srgb, var(--link) 18%, transparent) }
+  footer { max-width: 760px; margin: 14px auto 0; font-size: 14px; color: var(--soft) }
+  @media (max-width: 760px) {
+    body { padding: 10px 4px 20px }
+    body { display: flex; flex-direction: column }
+    h1 { font-size: 17px; margin-bottom: 6px }
+    #warn { font-size: 13px; line-height: 1.5; margin-bottom: 6px }
+    .bar { gap: 6px; flex-wrap: wrap }
+    .bar > label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    .bar > label:first-child { flex: 0 1 150px; min-width: 0 }
+    #surah { width: 100%; min-width: 0 }
+    #page { width: 62px }
+    .bar button { padding: 4px 8px }
+    #options .bar > label:first-child { flex: none }
+    #options #pair { width: auto }
+    #row2 { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; margin-top: 6px }
+    #options > summary { display: block; cursor: pointer; min-height: 40px; padding: 7px 14px; font-size: 15px; background: var(--card); border: 1px solid var(--line); border-radius: 8px }
+    #options[open] { flex-basis: 100%; order: 1 }
+    #options[open] > summary { width: max-content; margin: 0 auto 8px }
+    #options .bar { flex-wrap: wrap }
+    #options .bar > label > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none }
+    #say { order: 1 }
+    #why { order: 2 }
+    #places { order: 2; width: 100% }
+    footer { order: 3 }
+    #stage { gap: 6px }
+    .side h2 { font-size: 13px }
+    input[type=range] { width: 90px }
+  }
+  @media (max-width: 380px) { h1 { font-size: 15px } }
+  @media (prefers-reduced-motion: reduce) { .page { transition: none } }
+</style>
+
+<h1 data-t="title"></h1>
+<p id="warn" hidden><span data-t="warn"></span> <button id="use" type="button" data-t="use"></button></p>
+<div class="bar">
+  <label><span data-t="surah"></span><select id="surah"></select></label>
+  <label><span data-t="page"></span><input id="page" type="number" min="1" max="604" inputmode="numeric"></label>
+  <span class="group"><button id="prev" type="button"></button><button id="next" type="button"></button></span>
+  <button id="lang" type="button"></button>
+</div>
+<div id="row2">
+  <details id="options">
+  <summary data-t="options"></summary>
+  <div class="bar">
+  <label><span data-t="pair"></span><select id="pair">
+    <option value="1405">hafs-kfgqpc-1405 / QPC V1</option><option value="1441">hafs-kfgqpc-1441 / QPC V2</option></select></label>
+  <label><span data-t="weight"></span><select id="weight">
+    <option value="100">Thin</option><option value="200">ExtraLight</option><option value="300">Light</option><option value="400">Normal</option><option value="700">Bold</option></select></label>
+  <span class="group" dir="ltr"><button id="less" type="button">−</button><input id="zoom" type="range" min="0" step="1" list="marks"><button id="more" type="button">+</button><output id="percent"></output></span>
+  <datalist id="marks"></datalist>
+  <label><span data-t="layout"></span><select id="layout"><option value="same" data-t="sameLayout"></option><option value="own" data-t="ownLayout"></option></select></label>
+  <label><input id="over" type="checkbox"><span data-t="over"></span></label>
+  </div>
+  </details>
+</div>
+<p id="say" aria-live="polite"></p>
+<p id="legend"><b>Quran.ws</b> · <b>QPC</b></p>
+<div id="stage">
+  <section class="side"><h2></h2><div class="view" tabindex="0"><div class="leaf"><div class="page"><div class="sheet"></div></div></div></div></section>
+  <section class="side"><h2></h2><div class="view" tabindex="0"><div class="leaf"><div class="page"><div class="sheet"></div></div></div></div></section>
+</div>
+<section id="why" hidden>
+  <h2 data-t="whyTitle"></h2>
+  <p data-t="why1"></p>
+  <p data-t="why2"></p>
+  <p data-t="why3"></p>
+</section>
+<details id="places">
+  <summary></summary>
+  <p data-t="placesAbout"></p>
+  <label><span data-t="kind"></span> <select id="kind"><option value="" data-t="all"></option><option value="w" data-t="kw"></option><option value="o" data-t="ko"></option><option value="s" data-t="ks"></option><option value="i" data-t="ki"></option></select></label>
+  <ol></ol>
+</details>
+<footer>
+  <p data-t="about"></p>
+  <p data-t="credit"></p>
+  <p><a href="https://github.com/quran-ws/quran-fonts/blob/main/docs/QPC-COMPATIBILITY.md" data-t="measured"></a> · <a href="https://quran.ws" dir="ltr">Fonts by Quran.ws, https://quran.ws</a></p>
+</footer>
+
+<script>
+// ?base= where the index and the Quran.ws fonts are (default: the CDN). The view is kept after #.
+const BASE = new URLSearchParams(location.search).get('base') || 'https://cdn.quran.ws/fonts/quranws/v1.0.0/';
+const QPC_FONT = (v, n) => `https://verses.quran.foundation/fonts/quran/hafs/v${v}/woff2/p${n}.woff2`;
+const QPC_WORDS = n => `https://api.quran.com/api/v4/verses/by_page/${n}?words=true&per_page=50&word_fields=code_v1,code_v2,v1_page,v2_page,line_v1,line_v2`;
+const WEIGHT = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Normal', 700: 'Bold' };
+// marks that QPC V2 draws and hafs-kfgqpc-1441 leaves empty, and the one code that means another word (docs/QPC-COMPATIBILITY.md)
+const EMPTY = { 251: ['FC60'], 272: ['FC95'], 293: ['FC67', 'FC6B'], 307: ['FCD9'], 309: ['FC92'], 334: ['FC6A'], 379: ['FC60'], 416: ['FC7B'], 454: ['FCB7'], 480: ['FCB5'], 528: ['FC9A'] };
+const NAMES = [["الفاتحة","Al-Fātiĥah"],["البقرة","Al-Baqarah"],["آل عمران","Āli `Imrān"],["النساء","An-Nisā"],["المائدة","Al-Mā'idah"],["الأنعام","Al-'An`ām"],["الأعراف","Al-'A`rāf"],["الأنفال","Al-'Anfāl"],["التوبة","At-Tawbah"],["يونس","Yūnus"],["هود","Hūd"],["يوسف","Yūsuf"],["الرعد","Ar-Ra`d"],["ابراهيم","Ibrāhīm"],["الحجر","Al-Ĥijr"],["النحل","An-Naĥl"],["الإسراء","Al-'Isrā"],["الكهف","Al-Kahf"],["مريم","Maryam"],["طه","Ţāhā"],["الأنبياء","Al-'Anbyā"],["الحج","Al-Ĥajj"],["المؤمنون","Al-Mu'minūn"],["النور","An-Nūr"],["الفرقان","Al-Furqān"],["الشعراء","Ash-Shu`arā"],["النمل","An-Naml"],["القصص","Al-Qaşaş"],["العنكبوت","Al-`Ankabūt"],["الروم","Ar-Rūm"],["لقمان","Luqmān"],["السجدة","As-Sajdah"],["الأحزاب","Al-'Aĥzāb"],["سبإ","Saba"],["فاطر","Fāţir"],["يس","Yā-Sīn"],["الصافات","Aş-Şāffāt"],["ص","Şād"],["الزمر","Az-Zumar"],["غافر","Ghāfir"],["فصلت","Fuşşilat"],["الشورى","Ash-Shūraá"],["الزخرف","Az-Zukhruf"],["الدخان","Ad-Dukhān"],["الجاثية","Al-Jāthiyah"],["الأحقاف","Al-'Aĥqāf"],["محمد","Muĥammad"],["الفتح","Al-Fatĥ"],["الحجرات","Al-Ĥujurāt"],["ق","Qāf"],["الذاريات","Adh-Dhāriyāt"],["الطور","Aţ-Ţūr"],["النجم","An-Najm"],["القمر","Al-Qamar"],["الرحمن","Ar-Raĥmān"],["الواقعة","Al-Wāqi`ah"],["الحديد","Al-Ĥadīd"],["المجادلة","Al-Mujādila"],["الحشر","Al-Ĥashr"],["الممتحنة","Al-Mumtaĥanah"],["الصف","Aş-Şaf"],["الجمعة","Al-Jumu`ah"],["المنافقون","Al-Munāfiqūn"],["التغابن","At-Taghābun"],["الطلاق","Aţ-Ţalāq"],["التحريم","At-Taĥrīm"],["الملك","Al-Mulk"],["القلم","Al-Qalam"],["الحاقة","Al-Ĥāqqah"],["المعارج","Al-Ma`ārij"],["نوح","Nūĥ"],["الجن","Al-Jinn"],["المزمل","Al-Muzzammil"],["المدثر","Al-Muddaththir"],["القيامة","Al-Qiyāmah"],["الانسان","Al-'Insān"],["المرسلات","Al-Mursalāt"],["النبإ","An-Naba"],["النازعات","An-Nāzi`āt"],["عبس","`Abasa"],["التكوير","At-Takwīr"],["الإنفطار","Al-'Infiţār"],["المطففين","Al-Muţaffifīn"],["الإنشقاق","Al-'Inshiqāq"],["البروج","Al-Burūj"],["الطارق","Aţ-Ţāriq"],["الأعلى","Al-'A`lá"],["الغاشية","Al-Ghāshiyah"],["الفجر","Al-Fajr"],["البلد","Al-Balad"],["الشمس","Ash-Shams"],["الليل","Al-Layl"],["الضحى","Ađ-Đuĥaá"],["الشرح","Ash-Sharĥ"],["التين","At-Tīn"],["العلق","Al-`Alaq"],["القدر","Al-Qadr"],["البينة","Al-Bayyinah"],["الزلزلة","Az-Zalzalah"],["العاديات","Al-`Ādiyāt"],["القارعة","Al-Qāri`ah"],["التكاثر","At-Takāthur"],["العصر","Al-`Aşr"],["الهمزة","Al-Humazah"],["الفيل","Al-Fīl"],["قريش","Quraysh"],["الماعون","Al-Mā`ūn"],["الكوثر","Al-Kawthar"],["الكافرون","Al-Kāfirūn"],["النصر","An-Naşr"],["المسد","Al-Masad"],["الإخلاص","Al-'Ikhlāş"],["الفلق","Al-Falaq"],["الناس","An-Nās"]];
+const TEXT = {
+  ar: { title: 'خطوط Quran.ws وخطوط QPC جنبًا إلى جنب', surah: 'السورة', page: 'الصفحة', pair: 'المصحف', weight: 'سمك خط Quran.ws', prev: 'السابقة', next: 'التالية', other: 'English',
+        ours: w => `خط Quran.ws (${w})`, qpc: v => `خط QPC V${v}`, less: 'تصغير', more: 'تكبير', zoom: 'التكبير',
+        about: 'النص في الجهتين مبني على رموز الكلمات نفسها، اضغط كلمة لتظهر في الجهتين. أسماء السور والبسملة ليست من المقارنة: اسم السورة مكتوب بخط جهازك، والبسملة مرسومة برموز أول آية في الفاتحة من خط كل جهة.',
+        credit: 'خطوط QPC من مجمع الملك فهد لطباعة المصحف الشريف، وتُحمّل وقت العرض من Quran Foundation ‏(verses.quran.foundation) ولا نسخة منها عندنا، ورموز كلماتها وسطورها من api.quran.com. تظهر كل كلمة منها في صندوق مستقل دون تقنين المسافات (kerning).',
+        whyTitle: 'لماذا تبدأ بعض الكلمات في موضع آخر؟',
+        why1: 'الكلمات واحدة في الخطين، والفرق في المسافات بينها. كلمات خط Quran.ws على مسافات المصحف المطبوع، وخط QPC V1 يباعد بين الكلمات أكثر.',
+        why2: 'العرض المحجوز للسطر متساوٍ تقريبًا في الخطين، حتى يبقى تنسيق التطبيق عند تبديل ملف الخط. يترك خط Quran.ws الفراغ الزائد عند طرفي السطر، ويوزّعه خط QPC V1 بين الكلمات، فتنزاح بداية الكلمة.',
+        why3: 'مثال: الصفحة 6، السطر 3. قورن توزيع الحبر على طول السطر بالمصحف المطبوع سنة 1414هـ (1 = تطابق تام): خط Quran.ws ‏0.97، وخط QPC V1 ‏0.18.',
+        measured: 'ما قيس من الفروق (بالإنجليزية)',
+        options: 'خيارات', warn: 'في هذه الصفحة أسطر يختلف عرضها أكثر من 3%.', use: 'استخدام أسطر طبعة 1441هـ',
+        layout: 'السطور', sameLayout: 'واحدة للجهتين (يتغير الخط فقط)', ownLayout: 'كل جهة بسطورها', over: 'ضع إحداهما فوق الأخرى',
+        oneLayout: 'سطور QPC وكلماتها في الجهتين، والذي تغيّر ملف الخط وحده.', here: n => `في هذه الصفحة سطور فيها فرق كبير: ${n}.`,
+        places: 'المواضع التي فيها فرق كبير', placesAbout: 'قِيست بتبديل ملف الخط وحده على سطور QPC. اضغط موضعًا لعرضه.', kind: 'النوع', all: 'كلها',
+        kw: 'عرض السطر', ko: 'السطر أعرض من الصفحة', ks: 'كلمة تبدأ في موضع آخر', ki: 'حبر يلامس السطر التالي', moved: 'سطر المطبوع غيره', at: (p, l) => `صفحة ${p}، سطر ${l}`,
+        same: 'السطور والرموز متطابقة في هذه الصفحة.', lines: n => `كلمات على سطر آخر في QPC: ${n}. كل جهة كما هي في نسختها.`,
+        codes: (a, b) => `تختلف الرموز في هذه الصفحة: ${a} عندنا فقط، و${b} في QPC فقط.`, empty: c => `علامات يرسمها QPC ولا ترسمها خطوط Quran.ws هنا: ${c}.`,
+        sign: 'رمز علامة الوقف FCCA في الآية 40:77 يقابل كلمة مختلفة.', load: 'يجري التحميل…',
+        noQpc: 'بيانات سطور QPC لهذه الصفحة غير متاحة الآن.', noOurs: 'تعذّر تحميل ملفات Quran.ws لهذه الصفحة.' },
+  en: { title: 'Quran.ws fonts and QPC fonts, side by side', surah: 'Surah', page: 'Page', pair: 'Mushaf', weight: 'Quran.ws weight', prev: 'Previous', next: 'Next', other: 'العربية',
+        ours: w => `Quran.ws font (${w})`, qpc: v => `QPC V${v} font`, less: 'Zoom out', more: 'Zoom in', zoom: 'Zoom',
+        about: 'Both sides are set from the same word codes. Tap a word to light it on both sides. Surah names and basmalah lines are not part of the comparison: the name is in your device’s font, and the basmalah is set with the codes of the first ayah of Al-Fatihah in each side’s own font.',
+        credit: 'The QPC fonts are by the King Fahd Glorious Quran Printing Complex, loaded at view time from Quran Foundation (verses.quran.foundation), with no copy of them here; their word codes and lines come from api.quran.com. Each QPC word is in its own box, with kerning off.',
+        whyTitle: 'Why do some words start in another place?',
+        why1: 'The words are the same in both fonts; the spaces between them differ. The Quran.ws font keeps the word spacing of the printed mushaf. QPC V1 sets the words further apart.',
+        why2: 'Both fonts reserve nearly the same width for a line, so an app keeps its layout when the font file is swapped. The Quran.ws font leaves the extra space at the two ends of the line. QPC V1 spreads it between the words, so a word can start a little earlier or later.',
+        why3: 'Example: page 6, line 3. We compared how the ink is spread along the line with the mushaf printed in 1414H (1 = full match): Quran.ws 0.97, QPC V1 0.18.',
+        measured: 'The measured differences',
+        options: 'Options', warn: 'Some lines of this page are more than 3% off in width.', use: 'Use the lines of the 1441H print',
+        layout: 'Lines', sameLayout: 'Same for both (only the font changes)', ownLayout: 'Each side its own', over: 'One over the other',
+        oneLayout: 'QPC’s lines and words on both sides; only the font file differs.', here: n => `Lines with a large difference on this page: ${n}.`,
+        places: 'Places with a large difference', placesAbout: 'Measured with only the font file swapped, on QPC’s own lines. Choose a place to see it.', kind: 'Kind', all: 'All',
+        kw: 'line width', ko: 'line wider than the page', ks: 'a word starts elsewhere', ki: 'ink meets the next line', moved: 'the print breaks this line elsewhere', at: (p, l) => `Page ${p}, line ${l}`,
+        same: 'Same lines and same codes on this page.', lines: n => `Words on another line in QPC: ${n}. Each side is shown as its own print.`,
+        codes: (a, b) => `The codes differ on this page: ${a} only in ours, ${b} only in QPC.`, empty: c => `Marks that QPC draws and the Quran.ws font leaves empty here: ${c}.`,
+        sign: 'The pause-sign code FCCA at 40:77 stands for a different word.', load: 'Loading…',
+        noQpc: 'QPC line data for this page is not available now.', noOurs: 'The Quran.ws files for this page could not be loaded.' },
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sides = $$('.side'), views = $$('.view'), leaves = $$('.leaf'), sheets = $$('.sheet');
+const phone = matchMedia('(max-width: 760px)');
+const steps = () => [100, 145, 180, 210, 250, 300];
+const state = { pair: '1405', page: 3, zoom: 100, w: 400, layout: 'same', over: false, line: 0, lang: 'en', surah: 0 };
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (['1405', '1441'].includes(h.get('pair'))) state.pair = h.get('pair');
+  const n = Math.round(+h.get('page')); if (n >= 1 && n <= 604) state.page = n;
+  if (+h.get('zoom')) state.zoom = +h.get('zoom');
+  if (WEIGHT[h.get('w')]) state.w = +h.get('w');
+  if (TEXT[h.get('lang')]) state.lang = h.get('lang');
+  const s = +h.get('surah'); state.surah = s >= 1 && s <= 114 ? s : 0;
+  state.layout = h.get('layout') === 'own' ? 'own' : 'same';
+  state.over = h.get('over') === '1';
+  state.line = +h.get('line') || 0;
+}
+const writeHash = () => history.replaceState(null, '', `#pair=${state.pair}&page=${state.page}&zoom=${state.zoom}&w=${state.w}&lang=${state.lang}${state.surah ? `&surah=${state.surah}` : ''}${state.layout === 'own' ? '&layout=own' : ''}${state.over ? '&over=1' : ''}${state.line ? `&line=${state.line}` : ''}`);
+
+// ---- data and fonts, each asked once
+const kept = new Map();
+const once = (key, make) => { if (!kept.has(key)) kept.set(key, make().catch(e => { kept.delete(key); throw e })); return kept.get(key) };
+const json = url => once(url, async () => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json() });
+const font = (family, url) => once(`font ${family}`, async () => { const f = new FontFace(family, `url("${url}")`); await f.load(); document.fonts.add(f); return family });
+const three = n => String(n).padStart(3, '0');
+const ourFont = (m, w, n) => { const id = `hafs-kfgqpc-${m}`; return font(`ws-${m}-${w}-${n}`, `${BASE}${id}/${WEIGHT[w]}/${id}-p${three(n)}.woff2`) };
+const theirFont = (v, n) => font(`qpc-v${v}-${n}`, QPC_FONT(v, n));
+const index = m => Promise.all([json(`${BASE}index/hafs-kfgqpc-${m}.json`), json(`${BASE}index/hafs-kfgqpc-${m}-layout.json`)]);
+const hex = c => c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+
+// the words of one QPC page, in reading order. A V2 page can hold words that the answer for a neighbouring page lists.
+async function theirWords(v, n) {
+  const asked = (v === 1 ? [n] : [n - 1, n, n + 1]).filter(p => p >= 1 && p <= 604);
+  const answers = await Promise.all(asked.map(p => json(QPC_WORDS(p))));
+  if (answers.some(a => a.pagination && a.pagination.next_page)) throw new Error('not the whole page');
+  const words = [], seen = new Set();
+  for (const a of answers) for (const verse of a.verses) {
+    const [s, ayah] = verse.verse_key.split(':').map(Number);
+    for (const w of verse.words) {
+      const at = `${s}:${ayah}:${w.position}`;
+      if (w[`v${v}_page`] !== n || seen.has(at)) continue;
+      seen.add(at);
+      if (!w[`code_v${v}`] || !w[`line_v${v}`]) throw new Error('a word without a code or a line');
+      words.push({ s, ayah, at: w.position, code: w[`code_v${v}`], line: w[`line_v${v}`] });
+    }
+  }
+  if (!words.length) throw new Error('no words');
+  return words.sort((a, b) => a.s - b.s || a.ayah - b.ayah || a.at - b.at);
+}
+
+// ---- one page of one side: [{line, key, codes}] in reading order
+const keyOfRow = r => r[1] === 'ayah' ? `${r[2]}:${r[3]}:end` : `${r[2]}:${r[3]}:${r[4]}`;
+function ourParts(page) {
+  const parts = [];
+  for (const r of page.codes) {
+    const last = parts.at(-1), key = keyOfRow(r), c = String.fromCodePoint(parseInt(r[0], 16));
+    if (last && last.key === key && last.line === r[6]) last.codes.push(c); else parts.push({ key, line: r[6], codes: [c] });
+  }
+  return parts;
+}
+function keysByCode(page) {
+  const by = new Map(page.codes.map(r => [r[0], keyOfRow(r)]));
+  for (const x of page.qpc_only || []) for (const c of x.codes) by.set(c, by.get(x.same_as[0]));
+  return by;
+}
+function theirParts(words, by) {
+  return words.map(w => {
+    const own = [...w.code].filter(c => c !== ' ');
+    return { key: by.get(hex(own[0])) || `qpc ${w.s}:${w.ayah}:${w.at}`, line: w.line, codes: [w.code] };
+  });
+}
+
+// the baseline of any line of a page, in page widths: from the layout, and between or beyond its lines by the page's own pitch
+function baselines(at) {
+  const known = at.lines.map(l => [l[0], l[2]]), a = known[0], z = known.at(-1), pitch = (z[1] - a[1]) / (z[0] - a[0]);
+  const map = new Map(known);
+  return line => map.get(line) ?? a[1] + (line - a[0]) * pitch;
+}
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e };
+function draw(sheet, at, parts, family, dy, basmalah) {
+  const base = baselines(at), size = at.font_size * 100, lines = new Map();
+  for (const p of parts) (lines.get(p.line) || lines.set(p.line, []).get(p.line)).push(p);
+  const out = [];
+  for (const [line, list] of lines) {
+    const d = el('div', 'ln');
+    d.dataset.line = line;
+    Object.assign(d.style, { fontFamily: `"${family}"`, fontSize: `${size}cqw`, top: `${base(line) * 100 - 2 * size}cqw` });
+    d.append(el('i'));
+    for (const p of list) {
+      const w = el('span', 'w');
+      w.dataset.key = p.key;
+      for (const c of p.codes) {
+        const s = el('span', '', c), down = (dy || {})[hex(c)];
+        if (down) s.style.top = `${down * 100}cqw`;
+        w.append(s);
+      }
+      d.append(w);
+    }
+    out.push(d);
+  }
+  const fit = [];
+  for (const [, kind, surah, left, top, width, height] of at.headings) {
+    const box = { left: `${left * 100}cqw`, top: `${top * 100}cqw`, width: `${width * 100}cqw`, height: `${height * 100}cqw` };
+    if (kind === 'basmalah') {
+      const d = el('div', 'bsm'), inner = el('span');
+      Object.assign(d.style, box, { fontFamily: `"${basmalah.family}"`, fontSize: `${size}cqw` });
+      for (const codes of basmalah.words) inner.append(el('span', 'w', codes));
+      d.append(inner); out.push(d); fit.push([d, inner]);
+    } else {
+      const d = el('div', 'name', `سورة ${NAMES[surah - 1][0]}`);
+      d.lang = 'ar'; Object.assign(d.style, box); out.push(d);
+    }
+  }
+  sheet.replaceChildren(...out);
+  for (const [d, inner] of fit) d.style.fontSize = `${size * Math.min(1.15, d.clientWidth / inner.offsetWidth)}cqw`;
+}
+
+// ---- show
+let turn = 0, drawn = null;
+async function show() {
+  const mine = ++turn, { pair, page: n, w } = state, v = pair === '1405' ? 1 : 2, t = () => TEXT[state.lang];
+  writeHash(); labels();
+  leaves.forEach(l => { l.classList.add('loading'); l.classList.toggle('even', n % 2 === 0); l.classList.toggle('odd', n % 2 === 1) });
+  $('#say').textContent = t().load;
+  const fail = (i, what) => { sheets[i].replaceChildren(el('p', 'gone', what)); leaves[i].classList.remove('loading') };
+  let data;
+  try { data = await index(pair) } catch (e) { if (mine === turn) { console.error(e); fail(0, t().noOurs); fail(1, t().noQpc); $('#say').textContent = '' } return }
+  const [ix, layout] = data, page = ix.pages[n - 1], at = layout.pages[n - 1], by = keysByCode(page);
+  surahs(ix);
+  const needs = at.headings.some(h => h[1] === 'basmalah');
+  const same = state.layout === 'same';
+  const words = theirWords(v, n);
+  words.catch(() => words.failed = true);
+  const oursJob = (async () => {
+    const family = await ourFont(pair, w, n);
+    let bsm;
+    if (needs) bsm = { family: await ourFont(pair, w, 1), words: ourParts(ix.pages[0]).filter(p => /^1:1:\d/.test(p.key)).map(p => p.codes.join('')) };
+    return { parts: same ? theirParts(await words, by) : ourParts(page), family, bsm };
+  })();
+  const theirsJob = (async () => {
+    const [family, list] = await Promise.all([theirFont(v, n), words]);
+    let bsm;
+    if (needs) {
+      const [f1, one] = await Promise.all([theirFont(v, 1), theirWords(v, 1)]);
+      bsm = { family: f1, words: one.filter(x => x.s === 1 && x.ayah === 1).slice(0, -1).map(x => x.code) };
+    }
+    return { parts: theirParts(list, by), family, bsm };
+  })();
+  const [a, b] = await Promise.allSettled([oursJob, theirsJob]);
+  if (mine !== turn) return;
+  [a, b].forEach((r, i) => {
+    if (r.status === 'rejected') { console.error(r.reason); return fail(i, i || same && words.failed ? t().noQpc : t().noOurs) }
+    draw(sheets[i], at, r.value.parts, r.value.family, i === 0 && !same && at.dy, r.value.bsm);
+    leaves[i].classList.remove('loading');
+  });
+  markLine();
+  drawn = a.status === 'fulfilled' && b.status === 'fulfilled' ? { n, pair, a: a.value.parts, b: b.value.parts } : null;
+  say();
+  sheets.forEach(s => s.dataset.shown = `${pair} ${n} ${w}`);
+  // the next page, so that turning is quick
+  if (n < 604) Promise.allSettled([ourFont(pair, w, n + 1), theirFont(v, n + 1), theirWords(v, n + 1)]);
+}
+
+// what differs on the shown page: said, never hidden
+function say() {
+  // same lines on both sides of V2: where a line of this page is off because the print breaks it elsewhere, offer the print's lines
+  $('#warn').hidden = !(drawn && drawn.pair === '1441' && state.layout === 'same'
+    && (places?.['1441'] || []).some(p => p[0] === drawn.n && p[4] && (p[2] === 'w' || p[2] === 'o')));
+  const t = TEXT[state.lang];
+  if (!drawn) return void ($('#say').textContent = '');
+  if (state.layout === 'same') {
+    const here = (places?.[drawn.pair] || []).filter(p => p[0] === drawn.n).length;
+    return void ($('#say').textContent = t.oneLayout + (here ? ' ' + t.here(here) : ''));
+  }
+  const { a, b, n, pair } = drawn, notes = [];
+  const lineOf = new Map(a.map(p => [p.key, p.line]));
+  const moved = new Set(b.filter(p => lineOf.has(p.key) && lineOf.get(p.key) !== p.line).map(p => p.key)).size;
+  const codes = list => new Set(list.flatMap(p => p.codes.flatMap(c => [...c])).filter(c => c !== ' '));
+  const x = codes(a), y = codes(b), keys = new Set(a.map(p => p.key));
+  const onlyOurs = [...x].filter(c => !y.has(c)).length, onlyTheirs = [...y].filter(c => !x.has(c)).length;
+  if (moved) notes.push(t.lines(moved));
+  if (onlyOurs || onlyTheirs || b.some(p => !keys.has(p.key))) notes.push(t.codes(onlyOurs, onlyTheirs));
+  if (pair === '1441' && EMPTY[n]) notes.push(t.empty(EMPTY[n].join('، ')));
+  if (pair === '1441' && n === 475) notes.push(t.sign);
+  $('#say').textContent = notes.join(' ') || t.same;
+}
+
+// ---- the places with a large difference, measured with the font swapped and nothing else changed
+let places = null;
+json('compare-places.json').then(p => { places = p; list(); say() }).catch(e => console.error(e));
+const markLine = () => $$('.ln').forEach(l => l.classList.toggle('mark', +l.dataset.line === state.line));
+function list() {
+  const t = TEXT[state.lang], kind = $('#kind').value, all = (places?.[state.pair] || []).filter(p => !kind || p[2] === kind);
+  $('#places summary').textContent = `${t.places} (${all.length})`;
+  if (!$('#places').open) return;
+  $('#places ol').replaceChildren(...all.map(([page, line, k, value, moved]) => {
+    const li = el('li'), b = el('button', '', `${t.at(page, line)}: ${t['k' + k]}${k === 'w' || k === 'o' ? ` \u2066${value > 0 ? '+' : ''}${value}%\u2069` : ''}${moved ? ` (${t.moved})` : ''}`);
+    b.type = 'button'; b.ariaCurrent = page === state.page && line === state.line;
+    b.addEventListener('click', () => {
+      state.layout = 'same'; state.page = page; state.line = line; state.surah = 0; lit = null;
+      $$('#places [aria-current]').forEach(x => x.ariaCurrent = false); b.ariaCurrent = true;
+      show(); $('#say').scrollIntoView();
+    });
+    li.append(b); return li;
+  }));
+}
+$('#places').addEventListener('toggle', list);
+$('#kind').addEventListener('change', list);
+function overlay() {
+  $('#stage').classList.toggle('over', state.over); $('#legend').classList.toggle('on', state.over);
+  $('#over').checked = state.over;
+}
+
+// ---- controls
+let namesFor = '';
+function surahs(ix) {
+  const first = namesFor === ix.identifier ? null : new Map();
+  if (first) {
+    for (const p of ix.pages) for (const r of p.codes) if (!first.has(r[2])) first.set(r[2], p.page);
+    surahs.first = first; namesFor = ix.identifier;
+  }
+  const on = new Set(ix.pages[state.page - 1].codes.map(r => r[2]));
+  if (!on.has(state.surah)) state.surah = 0;
+  $('#surah').value = state.surah || Math.min(...on);
+}
+function labels() {
+  const t = TEXT[state.lang], v = state.pair === '1405' ? 1 : 2;
+  document.documentElement.lang = state.lang; document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title;
+  for (const e of $$('[data-t]')) e.textContent = t[e.dataset.t];
+  $('#prev').textContent = t.prev; $('#next').textContent = t.next; $('#lang').textContent = t.other;
+  $('#less').ariaLabel = t.less; $('#more').ariaLabel = t.more; $('#zoom').ariaLabel = t.zoom;
+  sides[0].querySelector('h2').textContent = t.ours(WEIGHT[state.w]); sides[1].querySelector('h2').textContent = t.qpc(v);
+  const chosen = $('#surah').value;
+  $('#surah').replaceChildren(...NAMES.map(([ar, latin], i) => new Option(`${i + 1}. ${state.lang === 'ar' ? ar : latin}`, i + 1)));
+  if (chosen) $('#surah').value = chosen;
+  $('#page').value = state.page; $('#pair').value = state.pair; $('#weight').value = state.w; $('#layout').value = state.layout;
+  overlay(); list(); $('#why').hidden = state.pair !== '1405';
+  $('#prev').disabled = state.page === 1; $('#next').disabled = state.page === 604;
+}
+const go = (n, surah = 0) => { n = Math.min(604, Math.max(1, Math.round(n) || state.page)); state.surah = surah; if (n !== state.page) lit = null; state.page = n; state.line = 0; show() };
+
+// both pages are sized together; at more than 100% each leaf moves inside its own window, and the two windows move as one
+function size(keep = true) {
+  const list = steps(), i = list.reduce((best, s, k) => Math.abs(s - state.zoom) < Math.abs(list[best] - state.zoom) ? k : best, 0);
+  state.zoom = list[i];
+  const aspect = 1.1 / 1.6942, room = document.body.clientWidth - (phone.matches ? 8 : 32);
+  const width = Math.floor(state.over ? Math.min(room, 900) - 6 : (room - (phone.matches ? 6 : 16)) / 2 - 6);   // each page takes half of the screen
+  const view = views[0], at = [(view.scrollLeft + view.clientWidth / 2) / view.scrollWidth, (view.scrollTop + view.clientHeight / 2) / view.scrollHeight];
+  const was = view.dataset.zoom;
+  views.forEach((x, k) => {
+    Object.assign(x.style, { width: `${width + 6}px`, height: `${Math.ceil(width / aspect) + 16}px` });
+    Object.assign(leaves[k].style, { width: `${width * state.zoom / 100}px`, height: `${width * state.zoom / 100 / aspect}px` });
+    x.style.touchAction = state.zoom > 100 ? 'pan-x pan-y' : 'pan-y';
+  });
+  for (const x of views) {
+    if (keep && was && +was > 100) { x.scrollLeft = at[0] * x.scrollWidth - x.clientWidth / 2; x.scrollTop = at[1] * x.scrollHeight - x.clientHeight / 2 }
+    else { x.scrollLeft = x.scrollWidth; x.scrollTop = 0 }              // start at the top right, where the reading starts
+    x.dataset.zoom = state.zoom;
+  }
+  $('#zoom').max = list.length - 1; $('#zoom').value = i; $('#percent').textContent = `${state.zoom}%`;
+  $('#marks').replaceChildren(...list.map((s, k) => new Option(s, k)));
+  $('#less').disabled = i === 0; $('#more').disabled = i === list.length - 1;
+}
+function zoomTo(k) { const list = steps(); state.zoom = list[Math.min(list.length - 1, Math.max(0, k))]; size(); writeHash() }
+const step = d => zoomTo(steps().indexOf(state.zoom) + d);
+
+views.forEach((view, i) => view.addEventListener('scroll', () => {
+  const other = views[1 - i];
+  if (Math.abs(other.scrollLeft - view.scrollLeft) > 1) other.scrollLeft = view.scrollLeft;
+  if (Math.abs(other.scrollTop - view.scrollTop) > 1) other.scrollTop = view.scrollTop;
+}, { passive: true }));
+
+let lit = null;
+const light = () => $$('.ln .w').forEach(w => w.classList.toggle('lit', w.dataset.key === lit));
+$('#stage').addEventListener('click', e => { const w = e.target.closest('.ln .w'); lit = w && w.dataset.key !== lit ? w.dataset.key : null; light() });
+new MutationObserver(() => lit && light()).observe($('#stage'), { childList: true, subtree: true });
+
+$('#surah').addEventListener('change', e => go(surahs.first.get(+e.target.value), +e.target.value));
+$('#page').addEventListener('change', e => go(+e.target.value));
+$('#prev').addEventListener('click', () => go(state.page - 1));
+$('#next').addEventListener('click', () => go(state.page + 1));
+$('#pair').addEventListener('change', e => { state.pair = e.target.value; $('#why').hidden = state.pair !== '1405'; lit = null; state.line = 0; show() });
+$('#layout').addEventListener('change', e => { state.layout = e.target.value; state.line = 0; show() });
+$('#use').addEventListener('click', () => { state.layout = 'own'; state.line = 0; show() });
+const fold = () => $('#options').open = !phone.matches;
+fold(); phone.addEventListener('change', fold);
+$('#over').addEventListener('change', e => { state.over = e.target.checked; overlay(); size(false); writeHash() });
+$('#weight').addEventListener('change', e => { state.w = +e.target.value; show() });
+$('#lang').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; labels(); say(); size(false); writeHash() });
+$('#zoom').addEventListener('input', e => zoomTo(+e.target.value));
+$('#less').addEventListener('click', () => step(-1));
+$('#more').addEventListener('click', () => step(1));
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, select')) return;
+  const act = { ArrowLeft: () => go(state.page + 1), ArrowRight: () => go(state.page - 1), PageDown: () => go(state.page + 1), PageUp: () => go(state.page - 1),
+    '+': () => step(1), '=': () => step(1), '-': () => step(-1), 0: () => zoomTo(0) }[e.key];
+  if (act) { e.preventDefault(); act() }
+});
+// Ctrl + wheel and a two-finger pinch over the pages move by the same steps
+let wheeled = 0;
+$('#stage').addEventListener('wheel', e => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  if (e.timeStamp - wheeled > 160) { wheeled = e.timeStamp; step(e.deltaY < 0 ? 1 : -1) }
+}, { passive: false });
+let apart = 0;
+const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+$('#stage').addEventListener('touchstart', e => { if (e.touches.length === 2) apart = gap(e) }, { passive: true });
+$('#stage').addEventListener('touchmove', e => {
+  if (e.touches.length !== 2 || !apart) return;
+  e.preventDefault();
+  const now = gap(e);
+  if (now > apart * 1.25 || now < apart * .8) { step(now > apart ? 1 : -1); apart = now }
+}, { passive: false });
+
+addEventListener('resize', () => size());
+addEventListener('hashchange', () => { readHash(); size(false); show() });
+phone.addEventListener('change', () => size(false));
+readHash(); labels(); size(false); show();
+</script>
+</html>
